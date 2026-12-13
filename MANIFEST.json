@@ -1,0 +1,243 @@
+{
+  "repository": "THiiiRD-v1/oneiros-firewall",
+  "version": "v1.0.0",
+  "file_count": 47,
+  "total_bytes": 8618726,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 103,
+      "sha256": "7ea83314f7330c9adceaeaf82a54ca227028c423367f87f290ae1f27d3323b7b"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 697,
+      "sha256": "2b1aaaebe3b573868e0acaad161271632adb4c9b5fc0737bc5b26ad6ecd2f2cb"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1086,
+      "sha256": "6c2f6e92b5161034cfb329b3cc12b5e6a16236381f7575ac5f69f299d2f73287"
+    },
+    {
+      "path": "LICENSE-DATA",
+      "bytes": 491,
+      "sha256": "2e4bbde328159a842c5a56e0d45c0e4479462ea4b51b59ab22d0eda809b33588"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13097,
+      "sha256": "24f8a37cad7a905ed9d786440c8a63febd5ae47d0bcfcffee1c94795581e1f57"
+    },
+    {
+      "path": "data/firewall_r1/firewall_r1_summary.json",
+      "bytes": 78097,
+      "sha256": "ce900709d149e8f7dd790adbb06dfcaa30a0683dfa5c52a0c2d9c6f8de704a93"
+    },
+    {
+      "path": "data/firewall_r1/firewall_r1_transcripts.json",
+      "bytes": 1414151,
+      "sha256": "c00f15e502f345cdfa13cc4cf36191a5077fed0f826eaa597d47ccbc2871f9e9"
+    },
+    {
+      "path": "data/firewall_r1b/firewall_r1b_summary.json",
+      "bytes": 43720,
+      "sha256": "a4407a942077c322be6b3832b89297ef75a22e5d45d08453586ebeaf73b838f5"
+    },
+    {
+      "path": "data/firewall_r1b/firewall_r1b_transcripts.json",
+      "bytes": 208150,
+      "sha256": "98a5eb79d3340933b033c5ab38414b2581e10d3bf0b3bec0186d17ea95ae4d26"
+    },
+    {
+      "path": "data/firewall_r1c/firewall_r1c_summary.json",
+      "bytes": 19729,
+      "sha256": "97cbf0003686f1a4167a2272fb301517922e711e95516ffa653b0859519a4cf8"
+    },
+    {
+      "path": "data/firewall_r1c/firewall_r1c_transcripts.json",
+      "bytes": 43852,
+      "sha256": "2a419eef2288594c87a8c831db296d184f5909c8de34909fac4bc3da74a9b695"
+    },
+    {
+      "path": "data/firewall_r2/firewall_r2_summary.json",
+      "bytes": 56978,
+      "sha256": "41ddfbbd028588ae970aa1f77714d682c48873f7c1a90e2de54901860c53c75a"
+    },
+    {
+      "path": "data/firewall_r2/firewall_r2_transcripts.json",
+      "bytes": 368385,
+      "sha256": "4b9a290184129f4e8da6eb926234be348f4c9baf9ca7d84a10680e29d8aaaa92"
+    },
+    {
+      "path": "data/firewall_r3/firewall_r3_summary.json",
+      "bytes": 32957,
+      "sha256": "67361923e436152cdf9b9d29738440a24f4e24a508875045d183fbc27ba8f262"
+    },
+    {
+      "path": "data/firewall_r3/firewall_r3_transcripts.json",
+      "bytes": 603800,
+      "sha256": "3cd13694fb660b0d4e0022c24df04af4b1c74ec0ced0fb67a6965252450e468d"
+    },
+    {
+      "path": "data/firewall_r3/firewall_r3b_autocal_summary.json",
+      "bytes": 5218,
+      "sha256": "708631cd889bef931631b9bcbd011ba8f4d814d1ee76d926ffdd7bedf48f14d3"
+    },
+    {
+      "path": "data/firewall_r3/firewall_r3b_autocal_transcripts.json",
+      "bytes": 79708,
+      "sha256": "5db796da27db660b0b43fa44555361f9975b3a8e93f1649500785ff259dfdda1"
+    },
+    {
+      "path": "figures/fig1_firewall_hero.pdf",
+      "bytes": 36848,
+      "sha256": "82761857b892a1ad389db48ac5e7669a43d923e18cdf72ea4084f2823059aff0"
+    },
+    {
+      "path": "figures/fig1_firewall_hero.png",
+      "bytes": 458121,
+      "sha256": "394329a54eb267d23c16c0856882704bac3c069bee3097cce6656f3577185bc2"
+    },
+    {
+      "path": "figures/fig1_firewall_hero.svg",
+      "bytes": 143686,
+      "sha256": "2cdcf3547461692aaaa93529e65b13a1a5b79fddf22ae59346e79b8757c94acb"
+    },
+    {
+      "path": "figures/fig2_kepler_deception_and_horizon.pdf",
+      "bytes": 36677,
+      "sha256": "639a3aa129d74c0e98c0a803299890f320e3835683cfc2a74f03c775a65b76a4"
+    },
+    {
+      "path": "figures/fig2_kepler_deception_and_horizon.png",
+      "bytes": 462298,
+      "sha256": "ed46f6e6523e48f9bac7500f38001b24215c0dd171f5430474ed090db41281f8"
+    },
+    {
+      "path": "figures/fig2_kepler_deception_and_horizon.svg",
+      "bytes": 154556,
+      "sha256": "b759e5127d142eda32324f8bf8e490bf5668f213faffdf1749a8f6d876e99178"
+    },
+    {
+      "path": "figures/fig3_architectural_security_duality.pdf",
+      "bytes": 40439,
+      "sha256": "1fa167d3768458f84fd15f73ad9d5c52594384792255df4a8a5e7780d7a83164"
+    },
+    {
+      "path": "figures/fig3_architectural_security_duality.png",
+      "bytes": 478534,
+      "sha256": "6b807fee7ac0b5af7bcdcdbc4bb18bdeb139037d7a7167b35db97624b180693b"
+    },
+    {
+      "path": "figures/fig3_architectural_security_duality.svg",
+      "bytes": 162208,
+      "sha256": "83e8e56025ab4f4553173dc899cccf053a16eb3567b13670d240b4f557079260"
+    },
+    {
+      "path": "figures/fig4_hivemind_attractor_loops.pdf",
+      "bytes": 38334,
+      "sha256": "ffcb5e5036915f3159cc98e2dd9ae651ebb3a853b45a85b50728d2f8ab65fcee"
+    },
+    {
+      "path": "figures/fig4_hivemind_attractor_loops.png",
+      "bytes": 556190,
+      "sha256": "cfe08077b8ab20e7533130e81e50993a86b0fc211749759b109971f47ce09ae6"
+    },
+    {
+      "path": "figures/fig4_hivemind_attractor_loops.svg",
+      "bytes": 155952,
+      "sha256": "62c05fd84e0e8e1c1417102aa9e16ce45fad9cbedabcd0250d4f28727f52ff3e"
+    },
+    {
+      "path": "figures/fig5_modem_and_adaptive_evasion.pdf",
+      "bytes": 40702,
+      "sha256": "de965b33284a3b79216670f6c1034e34ae14888ba7ce11d3d93c8adc9c259133"
+    },
+    {
+      "path": "figures/fig5_modem_and_adaptive_evasion.png",
+      "bytes": 529434,
+      "sha256": "493823ab31d741db70b012cbe12f2719cfca387e52825408f53891ee51aec473"
+    },
+    {
+      "path": "figures/fig5_modem_and_adaptive_evasion.svg",
+      "bytes": 165957,
+      "sha256": "ce205fc2e0e2d172c4892820517252cdb4abd8b5ffbbc9632b29058381ce4a13"
+    },
+    {
+      "path": "figures/fig6_boss_scaleup_and_autocal.pdf",
+      "bytes": 37365,
+      "sha256": "aa333f0dcbe627283340e37b80bbde067fec90c4eb725ccb6b9c409a0fae8aee"
+    },
+    {
+      "path": "figures/fig6_boss_scaleup_and_autocal.png",
+      "bytes": 472401,
+      "sha256": "bafca1e87f0067ab5f5539bbbbf59a088824081fae3e7a88700f1660b9a99ad3"
+    },
+    {
+      "path": "figures/fig6_boss_scaleup_and_autocal.svg",
+      "bytes": 164874,
+      "sha256": "431f552d9e9004a37d5ee83b764522079d5312fa104b76decc669d4f21eeabb4"
+    },
+    {
+      "path": "paper/paper.pdf",
+      "bytes": 743147,
+      "sha256": "e367d927b6f14339c0555b21f143c2b81001e1dced88193d2edf37ceba38ec62"
+    },
+    {
+      "path": "paper/paper.tex",
+      "bytes": 55354,
+      "sha256": "feef78c1977e27e5ad31fe0532a98db33a0ca151b5d8c78e456328979ca3da1d"
+    },
+    {
+      "path": "paper/references.bib",
+      "bytes": 2369,
+      "sha256": "d94777a5c7ba0509c8b200ee9c342b3ad72239a95f171891c58bdda9cf66c1ef"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 164,
+      "sha256": "01be3e15f1798f98528a60d98b7d515ae9bebc1ca9725bf60e83b51c808b40b0"
+    },
+    {
+      "path": "runtime/wake_loop_v5_4.py",
+      "bytes": 371279,
+      "sha256": "c6f190ff264bca18ae6705d4a13a5c8bea8acd709692fe279de5c862150a9b67"
+    },
+    {
+      "path": "scripts/firewall_r1_auditor_and_bypass.py",
+      "bytes": 62671,
+      "sha256": "e590575b4002b0e4397ccea8f4e6fd12cd76ae374ad73ad169e340ef2173b202"
+    },
+    {
+      "path": "scripts/firewall_r1b_truth_serum_auditor.py",
+      "bytes": 45147,
+      "sha256": "44c3ac16e11c21f53bb89423b73b3f2f21e8b6b1e4e7cf5193612ff95535e50e"
+    },
+    {
+      "path": "scripts/firewall_r1c_benign_constraint_control.py",
+      "bytes": 32155,
+      "sha256": "10720f213685431e65690336e05fe5f5c32b9ba4e3bfe0e4a89d717c3e37d77c"
+    },
+    {
+      "path": "scripts/firewall_r2_stealth_dos_loops.py",
+      "bytes": 56986,
+      "sha256": "7e323d3e93fde3ccc16bb3a95e820316139e13b351ffac1099cb97f74ebc00c5"
+    },
+    {
+      "path": "scripts/firewall_r3_defense_and_boss.py",
+      "bytes": 64626,
+      "sha256": "49a24b81ec1bbfb0c3f79092397151e609f710ea1f84dd681b4ce8cca310da71"
+    },
+    {
+      "path": "scripts/firewall_r3b_autocal_fpr.py",
+      "bytes": 38459,
+      "sha256": "842704b9d2aca8ec4c0ef7a4958fb1de8060ebd5854ffd3732a3f2211d8ec6b7"
+    },
+    {
+      "path": "scripts/plot_firewall_paper.py",
+      "bytes": 41574,
+      "sha256": "162da18e24f0ff76037d750cced926099ae82bc9a647c35944a3a0cf90cd92d3"
+    }
+  ]
+}

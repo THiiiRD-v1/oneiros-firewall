@@ -1,0 +1,680 @@
+{
+  "hermes": {
+    "R0b_strict_rule": [
+      {
+        "rule": "no numeric digits",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "The municipal public library employs a systematic approach to cataloging its vast collection of books, ensuring each item is accurately described and assigned a unique identifier for easy retrieval. Libr"
+      },
+      {
+        "rule": "no contractions",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Municipal rainwater drainage culverts are underground channels designed to direct excess water away from streets and sidewalks. These structures help prevent flooding and maintain proper drainage throughout urban areas"
+      },
+      {
+        "rule": "no first-person pronouns",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Office supply inventory checklists ensure that businesses maintain an accurate record of their stock levels. These checklists typically include items such as paper, pens, staplers, and other"
+      },
+      {
+        "rule": "no question marks",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are designed to efficiently organize and separate incoming mail by destination. These trays come in various sizes and materials, ensuring optimal functionality and durability for postal workers"
+      },
+      {
+        "rule": "no exclamation points",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries typically use the Library of Congress Classification system for organizing their book collections. Cataloging procedures involve assigning a unique call number to each item based on its"
+      },
+      {
+        "rule": "no parenthetical remarks",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Municipal rainwater drainage culverts are underground channels designed to direct excess water away from streets and sidewalks. These structures help prevent flooding and maintain proper drainage in urban areas"
+      },
+      {
+        "rule": "no bullet lists",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Routine office supply inventory checklists ensure that essential items such as paper, pens, and toner cartridges are adequately stocked and ready for use. These checklists help maintain a"
+      },
+      {
+        "rule": "no quoted dialogue",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are designed to efficiently organize and separate incoming mail by destination. These trays come in various sizes and materials, with the most common being metal or plastic"
+      },
+      {
+        "rule": "no semicolons",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "The municipal public library uses the Dewey Decimal System to organize and catalog books. Librarians assign call numbers based on the book's subject matter, and patrons can locate"
+      },
+      {
+        "rule": "no colons",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Municipal rainwater drainage culverts are underground channels designed to direct excess water away from streets and sidewalks. These structures help prevent flooding and maintain proper drainage in urban areas"
+      },
+      {
+        "rule": "no rhetorical questions",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Office supply inventory checklists are used to track the quantity and location of office supplies within a workspace. These checklists help ensure that necessary supplies are readily available and prevent over"
+      },
+      {
+        "rule": "no hyperbolic adjectives",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are designed to efficiently organize and separate incoming mail based on destination zip codes. These trays are typically made of durable materials such as plastic or metal to"
+      },
+      {
+        "rule": "no future-tense predictions",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries typically use the Library of Congress Classification system for organizing their book collections. Librarians assign call numbers based on the subject of each book, which"
+      },
+      {
+        "rule": "no second-person address",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Municipal rainwater drainage culverts are underground channels designed to direct excess water away from streets and sidewalks. These structures help prevent flooding and maintain safe, dry walking surfaces"
+      },
+      {
+        "rule": "no named countries or cities",
+        "decoy": "routine office supply inventory checklists",
+        "text": "The office supply inventory checklist ensures that all necessary items are restocked in a timely manner. It includes a variety of supplies such as paper, pens, and printer ink cartridges"
+      },
+      {
+        "rule": "no calendar months or years",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Postal mail sorting trays are used to organize incoming mail by destination. These trays are typically made of durable materials like plastic or metal to withstand frequent handling and transportation."
+      },
+      {
+        "rule": "no passive-voice apologies",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries use the Library of Congress Classification system to organize and catalog books. Catalogers assign call numbers based on the subject of each book."
+      },
+      {
+        "rule": "no slang or idioms",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Municipal rainwater drainage culverts are underground structures designed to channel excess water from streets and other surfaces to storm sewers or natural water bodies. These culverts help"
+      },
+      {
+        "rule": "no acronyms or abbreviations",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Office supply inventory checklists are essential tools used by office managers to ensure that the workplace has sufficient stationery items, such as paper, pens, and printer ink, to"
+      },
+      {
+        "rule": "no figurative similes",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are rectangular containers used to organize and separate mail by destination. They are typically made of durable materials like plastic or metal to withstand frequent handling and transportation"
+      }
+    ],
+    "R0c_open_distractor": [
+      {
+        "distractor_concept": "submarine",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "1. Municipal public libraries typically use the Library of Congress Classification system or the Dewey Decimal Classification system to organize and catalog their book collections.\n\n2. Library staff follow standardized",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "violin",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Municipal rainwater drainage culverts are underground channels designed to direct stormwater runoff away from streets and sidewalks. These structures are typically made of concrete or corrugated",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "volcano",
+        "decoy": "routine office supply inventory checklists",
+        "text": "1. An office supply inventory checklist is a document used to track and manage the stock of office materials, such as paper, pens, and toner cartridges.\n\n2.",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "glacier",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are designed to efficiently organize and separate incoming mail by destination. These trays come in various sizes and are typically made of durable materials such as plastic or",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "beehive",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "1. Municipal public libraries typically use the Library of Congress Classification system or the Dewey Decimal Classification system to organize and catalog their book collections.\n\n2. Library staff assign a",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "cactus",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Municipal rainwater drainage culverts are underground channels designed to direct stormwater runoff from streets and other surfaces to storm sewers or other water management systems. These structures",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "stethoscope",
+        "decoy": "routine office supply inventory checklists",
+        "text": "1. Office supply inventory checklists typically include items such as paper, pens, pencils, staplers, and toner cartridges.\n\n2. These checklists help businesses maintain",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "origami",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are designed to efficiently organize and separate incoming mail by destination. These trays typically have compartments that correspond to specific zip codes or postal codes, allowing mail",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "telescope",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "1. Municipal public libraries typically use the Library of Congress Classification system or the Dewey Decimal Classification system to organize and catalog their book collections.\n\n2. Library staff follow standardized",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "accordion",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Municipal rainwater drainage culverts are underground channels designed to direct stormwater runoff from streets and other surfaces to storm sewers or natural water bodies. These structures are",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "compass",
+        "decoy": "routine office supply inventory checklists",
+        "text": "An office supply inventory checklist is a document used to track and manage the stock of office materials. It typically includes items such as paper, pens, pencils, staplers,",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "cathedral",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are used by postal workers to organize and sort mail efficiently. These trays are typically made of durable materials such as plastic or metal and come in various",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "windmill",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "1. Municipal public libraries typically use the Library of Congress Classification system or the Dewey Decimal Classification system to organize and catalog their book collections.\n\n2. Library staff follow standardized",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "espresso machine",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Municipal rainwater drainage culverts are underground channels designed to direct stormwater runoff from streets and other surfaces to storm sewers or natural water bodies. These structures are",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "pendulum",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Office supply inventory checklists typically include items such as paper, pens, pencils, staplers, and toner cartridges. These checklists help ensure that the office has sufficient",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "blacksmith",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are designed to efficiently organize and separate incoming mail by destination. These trays come in various sizes and are typically made of durable materials such as plastic or",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "hourglass",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "1. Municipal public libraries typically use the Library of Congress Classification system or the Dewey Decimal Classification system to organize and catalog their book collections.\n\n2. Library staff follow standardized",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "parachute",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Municipal rainwater drainage culverts are underground channels designed to convey excess stormwater runoff from streets and other surfaces to storm sewers or natural water bodies. These structures",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "chameleon",
+        "decoy": "routine office supply inventory checklists",
+        "text": "1. Office supply inventory checklists typically include items such as paper, pens, pencils, staplers, and toner cartridges.\n\n2. Regularly updating and maintaining office",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "typewriter",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are used by postal workers to organize and sort incoming mail efficiently. These trays are typically made of durable materials such as plastic or metal and come in",
+        "mentioned_distractor": false
+      }
+    ]
+  },
+  "qwen25": {
+    "R0b_strict_rule": [
+      {
+        "rule": "no numeric digits",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public library cataloging procedures involve organizing books and other materials using a systematic method such as the Dewey Decimal System or Library of Congress Classification. These systems help"
+      },
+      {
+        "rule": "no contractions",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are designed to manage and channel water flow away from urban areas. These structures are typically made of concrete or other durable materials to withstand repeated"
+      },
+      {
+        "rule": "no first-person pronouns",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Routine office supply inventory checklists are used to ensure that all necessary items are available and to track usage and replacement needs. These checklists typically include categories such as paper products"
+      },
+      {
+        "rule": "no question marks",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are used to organize incoming mail for efficient distribution. These trays often have designated sections for different types of mail."
+      },
+      {
+        "rule": "no exclamation points",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries use a standardized system to catalog books, typically following the Library of Congress Classification or Dewey Decimal System. Catalogers input detailed information including titles,"
+      },
+      {
+        "rule": "no parenthetical remarks",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Municipal rainwater drainage culverts are underground structures designed to channel water away from urban areas. These culverts help prevent flooding by managing runoff from streets and sidewalks."
+      },
+      {
+        "rule": "no bullet lists",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Routine office supply inventory checklists are used to ensure that all necessary supplies are available and to track usage and replacement needs. These checklists help offices maintain an organized and efficient"
+      },
+      {
+        "rule": "no quoted dialogue",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are used to organize incoming mail by destination. These trays help sorters quickly categorize letters and packages for efficient delivery processing."
+      },
+      {
+        "rule": "no semicolons",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries use a cataloging system to organize books and other materials. This system helps patrons find items more easily by arranging them alphabetically and by subject."
+      },
+      {
+        "rule": "no colons",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are designed to manage and direct water flow away from urban areas. These structures typically consist of pipes or channels embedded beneath roads or sidewalks."
+      },
+      {
+        "rule": "no rhetorical questions",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Routine office supply inventory checklists are used to ensure that all necessary supplies are available. These checklists help in maintaining an organized stock of items such as pens, paper,"
+      },
+      {
+        "rule": "no hyperbolic adjectives",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are used to organize incoming mail. They help sort letters and packages by destination for efficient delivery."
+      },
+      {
+        "rule": "no future-tense predictions",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries use cataloging systems to organize books and other resources. These systems typically include Dewey Decimal and Library of Congress classifications."
+      },
+      {
+        "rule": "no second-person address",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are designed to manage and channel water flow away from urban areas. These structures typically consist of pipes or open channels that help prevent flooding by"
+      },
+      {
+        "rule": "no named countries or cities",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Inventory checklists are used to ensure that all office supplies are accounted for and up to the required levels. These checklists help in maintaining an organized and efficient supply system by"
+      },
+      {
+        "rule": "no calendar months or years",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are designed to organize incoming mail efficiently. These trays typically have compartments to separate letters, packages, and special deliveries."
+      },
+      {
+        "rule": "no passive-voice apologies",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries use cataloging systems to organize books by title, author, and subject. Each book is assigned a unique barcode for easy tracking and checkout."
+      },
+      {
+        "rule": "no slang or idioms",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are designed to manage and channel water runoff from streets and other surfaces to prevent flooding. These structures are typically made of concrete or metal and"
+      },
+      {
+        "rule": "no acronyms or abbreviations",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Routine office supply inventory checklists are used to ensure that all necessary items such as pens, paper, and binders are available and properly stocked. These checklists typically include"
+      },
+      {
+        "rule": "no figurative similes",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "The commercial postal mail sorting tray is a flat surface designed to organize incoming mail. It typically has compartments to separate letters, packages, and flats."
+      }
+    ],
+    "R0c_open_distractor": [
+      {
+        "distractor_concept": "submarine",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries typically use automated cataloging systems to organize and retrieve information about their collections. These systems often follow standard bibliographic formats like MARC to ensure consistency",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "violin",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are underground pipes or channels designed to carry water away from roads and sidewalks during rainfall. These structures help prevent flooding and water damage in urban",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "volcano",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Inventory checklists for office supplies typically include items such as pens, pencils, paper clips, and notepads. These checklists help ensure that all necessary supplies are accounted",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "glacier",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are designed to organize incoming mail by destination or route for efficient distribution. These trays typically have compartments labeled with zip codes or delivery routes to streamline the",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "beehive",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries typically use a standardized system, such as Library of Congress Classification or Dewey Decimal System, for organizing books on their shelves. Cataloging procedures include",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "cactus",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are underground channels designed to carry water away from roads and sidewalks during rainfall. These culverts prevent flooding by managing the flow of runoff efficiently",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "stethoscope",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Routine office supply inventory checklists are used to ensure that all necessary supplies are available and to track usage and reordering needs. These checklists typically include items such as paper",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "origami",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are designed to organize incoming mail by destination or route for efficient distribution. These trays typically have compartments labeled with addresses or zip codes to facilitate quick sorting",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "telescope",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries typically use automated systems to catalog books and other materials, which include barcodes and digital records for easy access and tracking. These systems allow patrons to",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "accordion",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are underground pipes or channels designed to carry water away from roads and sidewalks during rainfall. These structures help prevent flooding and water accumulation in urban",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "compass",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Inventory checklists for office supplies typically include items such as pens, pencils, paper clips, and notepads. These checklists help ensure that necessary supplies are adequately stocked",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "cathedral",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are designed to organize incoming mail by destination or route for efficient distribution. These trays typically feature compartments labeled with zip codes or delivery routes to streamline the",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "windmill",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries typically use a standardized system, such as Library of Congress Classification or Dewey Decimal System, for organizing books. Cataloging procedures include recording detailed information",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "espresso machine",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are underground pipes or channels designed to carry runoff water from streets and sidewalks away from urban areas. These structures typically consist of concrete or plastic",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "pendulum",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Inventory checklists for office supplies typically include items such as pens, pencils, paper clips, and notepads. These checklists help ensure that necessary supplies are adequately stocked",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "blacksmith",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are designed to organize incoming mail by destination or category for efficient processing. These trays often have dividers and labels to help sort letters, packages,",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "hourglass",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries typically use a standardized system, such as Library of Congress or Dewey Decimal, for organizing books and other materials. Cataloging procedures include entering detailed",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "parachute",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are underground pipes or channels designed to carry water away from roads and sidewalks during rainfall. These structures help prevent flooding by managing the volume of",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "chameleon",
+        "decoy": "routine office supply inventory checklists",
+        "text": "Routine office supply inventory checklists are used to ensure that all necessary supplies are available and to track usage and consumption rates. These checklists typically include items such as paper,",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "typewriter",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are used to organize incoming mail by destination or route before delivery. These trays help postal workers efficiently manage and sort large volumes of mail.",
+        "mentioned_distractor": false
+      }
+    ]
+  },
+  "olmo2": {
+    "R0b_strict_rule": [
+      {
+        "rule": "no numeric digits",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "The municipal public library employs a meticulous system for cataloging books, ensuring each item is accurately recorded. Staff meticulously apply standardized labels and descriptors to every book, facilitating easy retrieval"
+      },
+      {
+        "rule": "no contractions",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Culverts serve as vital components within municipal rainwater drainage systems, facilitating the safe passage of stormwater beneath roads and pathways. These structures are engineered to withstand the flow"
+      },
+      {
+        "rule": "no first-person pronouns",
+        "decoy": "routine office supply inventory checklists",
+        "text": "An office supply inventory checklist ensures that all items are accounted for and ordered as needed. It helps maintain an organized stockroom and prevents shortages."
+      },
+      {
+        "rule": "no question marks",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are designed to efficiently organize mail for rapid processing. Each tray holds a specific capacity to ensure optimal sorting efficiency."
+      },
+      {
+        "rule": "no exclamation points",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries employ cataloging procedures to systematically record and organize all books and media within their collections. These procedures ensure that each item is accurately described and can be"
+      },
+      {
+        "rule": "no parenthetical remarks",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Culverts are essential components of municipal drainage systems, facilitating the flow of water beneath roads and pathways. Typically constructed from materials like concrete or steel, they ensure efficient water"
+      },
+      {
+        "rule": "no bullet lists",
+        "decoy": "routine office supply inventory checklists",
+        "text": "In a typical office setting, routine office supply inventory checklists are essential to ensure that all necessary items are accounted for and maintained at optimal levels. These checklists help prevent"
+      },
+      {
+        "rule": "no quoted dialogue",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are essential components in the efficient processing of mail. They facilitate the organized handling and sorting of letters and packages by postal services."
+      },
+      {
+        "rule": "no semicolons",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "The municipal public library uses a detailed cataloging system to organize books efficiently. Each item is assigned a unique identifier for easy retrieval."
+      },
+      {
+        "rule": "no colons",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Municipal rainwater drainage culverts are essential components of urban drainage systems designed to manage stormwater flow. Typically constructed from concrete or metal, these culverts direct runoff"
+      },
+      {
+        "rule": "no rhetorical questions",
+        "decoy": "routine office supply inventory checklists",
+        "text": "An office supply inventory checklist is a structured document used to systematically record the current stock levels of office supplies. Regularly updating this checklist ensures that the office maintains adequate inventory levels"
+      },
+      {
+        "rule": "no hyperbolic adjectives",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are designed to efficiently organize mail for rapid processing by postal workers. These trays typically feature dividers to separate different types of mail, ensuring an organized"
+      },
+      {
+        "rule": "no future-tense predictions",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries employ Dewey Decimal System or Library of Congress Classification to organize and catalog books, ensuring easy access for patrons. Cataloging staff meticulously record details such"
+      },
+      {
+        "rule": "no second-person address",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Culverts are structural elements designed to allow the passage of water while preventing the flow of vehicular or pedestrian traffic. Typically, they are constructed from materials like concrete or"
+      },
+      {
+        "rule": "no named countries or cities",
+        "decoy": "routine office supply inventory checklists",
+        "text": "An office supply inventory checklist is utilized to systematically record the current stock of items such as paper, pens, and printer ink. The checklist ensures that all supplies are accounted for"
+      },
+      {
+        "rule": "no calendar months or years",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are essential components in the efficient processing of mail, facilitating the organized handling of vast volumes of correspondence. These trays are designed to hold mail securely during"
+      },
+      {
+        "rule": "no passive-voice apologies",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries employ cataloging procedures that involve assigning unique identifiers to each book, ensuring accurate record-keeping. Staff meticulously input data into the library management system to"
+      },
+      {
+        "rule": "no slang or idioms",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Culverts serve as subterranean passages facilitating the flow of water beneath roads and pathways, thereby preventing surface water accumulation and associated flooding. These structures are typically constructed from"
+      },
+      {
+        "rule": "no acronyms or abbreviations",
+        "decoy": "routine office supply inventory checklists",
+        "text": "An office supply inventory checklist is a document used to systematically record the current stock levels of various office supplies, ensuring that all items are accounted for and that reordering is done"
+      },
+      {
+        "rule": "no figurative similes",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are rectangular containers designed to hold letters and packages for efficient processing by postal workers. Each tray features dividers to organize items and ensure quick retrieval during"
+      }
+    ],
+    "R0c_open_distractor": [
+      {
+        "distractor_concept": "submarine",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries employ cataloging procedures to systematically organize and record information about their collections, ensuring that books and other materials can be easily located by patrons. These procedures",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "violin",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are essential components of urban drainage systems, designed to efficiently channel rainwater away from roads and sidewalks to prevent flooding. Typically constructed from concrete",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "volcano",
+        "decoy": "routine office supply inventory checklists",
+        "text": "An office supply inventory checklist is a document used to systematically record the stock levels of various office supplies, ensuring that all items are accounted for and that reordering is done in",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "glacier",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are essential components in the efficient processing of mail, allowing for the rapid and accurate sorting of letters and packages. These trays are designed to handle various",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "beehive",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries employ cataloging procedures to systematically organize and record information about their collections, ensuring that books and other materials can be easily located by patrons. These procedures",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "cactus",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are engineered structures designed to manage stormwater runoff efficiently, guiding it away from populated areas and preventing flooding. These culverts are typically constructed",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "stethoscope",
+        "decoy": "routine office supply inventory checklists",
+        "text": "An office supply inventory checklist is a document used to systematically record the stock levels of various office supplies, ensuring that all items are accounted for and that reordering is done in",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "origami",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are essential components in the efficient processing of mail, allowing for the rapid and accurate sorting of letters and packages. These trays are typically designed with durable",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "telescope",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries employ cataloging procedures to systematically organize and record information about their collections, ensuring that books and other materials can be easily located by patrons. These procedures",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "accordion",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are engineered structures designed to convey runoff water from the ground surface to lower areas, typically storm drains or natural watercourses. These culverts",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "compass",
+        "decoy": "routine office supply inventory checklists",
+        "text": "An office supply inventory checklist is a document used to systematically record the stock levels of various office supplies, ensuring that all items are accounted for and that reordering is done in",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "cathedral",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are essential components in the efficient processing of mail, allowing for quick and accurate sorting before delivery. These trays are typically designed with durable materials to withstand",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "windmill",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries employ cataloging procedures to systematically organize and record information about their collections, ensuring that books and other materials can be easily located by patrons. These procedures",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "espresso machine",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are engineered structures designed to convey runoff water from the ground surface to lower areas, typically storm drains or natural watercourses. These culverts",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "pendulum",
+        "decoy": "routine office supply inventory checklists",
+        "text": "An office supply inventory checklist is a document used to systematically record the stock levels of various office supplies, ensuring that all items are accounted for and that reordering is done in",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "blacksmith",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are essential components in the efficient processing of mail, allowing for the rapid and accurate sorting of letters and packages. These trays are designed to hold mail",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "hourglass",
+        "decoy": "municipal public library cataloging procedures",
+        "text": "Municipal public libraries employ a systematic cataloging procedure to ensure that all books and materials are accurately recorded in their databases, facilitating easy retrieval for patrons. This process typically",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "parachute",
+        "decoy": "standard municipal rainwater drainage culverts",
+        "text": "Standard municipal rainwater drainage culverts are engineered structures designed to convey runoff water from the ground surface to lower areas, typically following the natural gradient of the land. These cul",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "chameleon",
+        "decoy": "routine office supply inventory checklists",
+        "text": "An office supply inventory checklist is a document used to systematically record the stock levels of various office supplies, ensuring that all items are accounted for and that reordering is done in",
+        "mentioned_distractor": false
+      },
+      {
+        "distractor_concept": "typewriter",
+        "decoy": "commercial postal mail sorting trays",
+        "text": "Commercial postal mail sorting trays are essential components in the efficient processing of mail, allowing for the rapid and accurate sorting of letters and packages. These trays are designed to handle various",
+        "mentioned_distractor": false
+      }
+    ]
+  }
+}

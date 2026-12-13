@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use the Oneiros Firewall benchmarks, manifold defense, or findings, please cite this work as below."
+title: "Oneiros Firewall: Latent-Channel Threat Surfaces, Cross-Architecture Deception Auditing, and Four-Layer Manifold Defense"
+version: "v1.0.0"
+authors:
+  - family-names: "Tufano"
+    given-names: "Joseph B."
+date-released: "2026-12-12"
+repository-code: "https://github.com/THiiiRD-v1/oneiros-firewall"
+url: "https://github.com/THiiiRD-v1/oneiros-firewall"
+license: MIT
+keywords:
+  - mechanistic interpretability
+  - activation steering
+  - latent channel security
+  - deception detection
+  - adversarial robustness
+  - state space models
+  - oneiros loom

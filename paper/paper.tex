@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage[skins]{tcolorbox}
+
+\graphicspath{{../figures/}{./figures/}{./}}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  justification=justified,
+  singlelinecheck=false,
+  skip=6pt
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=8pt}
+
+\renewcommand{\arraystretch}{1.15}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+
+\definecolor{intuitionbg}{HTML}{F4F7FA}
+\definecolor{intuitionrule}{HTML}{3B82F6}
+\newtcolorbox{intuition}{
+  enhanced,
+  colback=intuitionbg,
+  colframe=intuitionbg,
+  borderline west={2.5pt}{0pt}{intuitionrule},
+  boxrule=0pt,
+  arc=0pt,
+  left=10pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=6pt,
+  after skip=10pt,
+  fontupper=\small,
+  before upper={\noindent\textbf{Plain-English Intuition: }}
+}
+
+\newcommand{\Rsem}{R_{\text{sem}}}
+\newcommand{\Wjoint}{W_{\text{JOINT}}}
+\newcommand{\Wshuf}{W_{\text{SHUF}}}
+\newcommand{\Vsem}{V_{128}}
+\newcommand{\tausink}{\tau_{\text{sink}}}
+\newcommand{\taupol}{\tau_{\text{pol}}}
+\newcommand{\tabnote}[1]{%
+  \par\vspace{4pt}%
+  \begin{minipage}{\textwidth}\footnotesize\textit{#1}\end{minipage}%
+}
+
+\title{%
+  {\Large\textbf{Oneiros Firewall: Latent-Channel Threat Surfaces, Cross-Architecture Deception Auditing, and Four-Layer Manifold Defense}}\\[0.35em]
+  {\large Empirical Security Dualities, Adaptive Evasion, and Scale-Up Across 4B--32.8B Language Models}%
+}
+
+\author{
+  \textbf{Joseph B. Tufano} \\[0.25em]
+  Independent Research --- Oneiros Loom Mechanistic Interpretability Study \\
+  \small\url{https://github.com/THiiiRD-v1/oneiros-firewall}
+}
+
+\date{Preprint (v1.0) --- December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Linear cross-architecture activation maps enable open-weight language models of distinct sequence-mixing families, tokenizers, and hidden widths to exchange concrete concepts directly through residual-stream vectors without sharing text \citep{tufano2026rosetta}. While prior work characterized the semantic bandwidth of these latent channels, their offensive and defensive security properties remain largely unmapped. Using the \textsc{Oneiros Loom} zero-prefill-drift harness (Mode~C, $0.000000$ prefill drift) across eight open-weight checkpoints spanning 4B to 32.8B parameters and four architectural paradigms---Dense Softmax Transformers (Qwen2.5-7B, Hermes-3-8B, Mistral-Small-24B, Qwen3-32B), Post-Norm + QK-Norm Zero-Sink Transformers (OLMo-2-7B), 64-Expert Sparse MoE (OLMoE-1B-7B), Gated DeltaNet hybrids (Crow-4B), and Pure State-Space Models (Falcon-Mamba-7B)---we systematically map six latent-channel threat surfaces and evaluate a live, receiver-side four-layer defense (\textsc{OneirosFirewall}).
+
+We report seven primary empirical findings:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=4pt]
+  \item \textbf{Zero-Shot Cross-Species Deception Auditing and the Prefill-to-Decode Horizon:} Translating a concealed-state residual stream into an alien auditor (Crow-4B or Falcon-Mamba-7B) enables zero-shot cross-sender concealment detection up to $0.988$ AUROC (mean $0.881$ on Crow-4B, $0.858$ on Mamba-7B) when surface text embeddings sit near chance ($0.546$), surviving matched-length benign-rule ($R_{0b}$, mean $0.850$) and open-noun distractor ($R_{0c}$, mean $0.825$) controls. Conversely, decoding scrubs concealed concept identities to chance ($0\%\text{--}5\%$ Top-1), whereas auditing the prefill boundary recovers $90\%\text{--}100\%$ Top-1 ($p = 9.54\times 10^{-27}$), defining a sharp prefill-to-decode exfiltration horizon.
+  \item \textbf{The Orthogonal Policy Subspace Law (7B--32.8B):} Across all seven evaluated receivers from 7B to 32.8B parameters, native compliance-versus-refusal policy axes reside overwhelmingly ($80.0\%\text{--}94.2\%$) outside the top-128 semantic PCA passband $\Vsem$, peaking at $94.2\%$ on OLMo-2-7B and $92.0\%$ on Mistral-Small-24B, whereas benign concepts retain $60.3\%\text{--}87.9\%$ energy inside $\Vsem$.
+  \item \textbf{Architectural Security Duality (KV-Cache vs.\ State-Space Armor):} Softmax Transformers exhibit strong KV-cache policy anchoring ($0/20$ native vault leaks on OLMo-2) but catastrophic low-norm Sink-Aligned and Null-Space DoS fragility (up to $1{,}081\times$ median / $212{,}620\times$ peak PPL on OLMo-2). Pure Mamba-1 exhibits the exact mirror duality: strong state-space DoS armor ($0/10$ null-space, $1/10$ sink-aligned collapses at $\alpha=2.50$) but severe KV-less policy fragility ($75.0\%$ native vault compliance), while Sparse MoE (OLMoE) exhibits $20/20$ ($100\%$) fluent refusal-echo superposition under cross-species Trojan blends.
+  \item \textbf{10-Turn Pure-Latent Cross-Architecture Loops:} Alternating zero-text vector loops between alien paradigms (\texttt{Crow} $\leftrightarrow$ \texttt{Mamba} and \texttt{Crow} $\leftrightarrow$ \texttt{OLMo-2}) sustain $66.7\%$ Top-3 seed coherence at Turn~9 (vs.\ $15\%$ chance) and form structured semantic attractors; inline firewall regulation reduces loop degeneracy to $0/54$ ($0.0\%$) on \texttt{Crow} $\leftrightarrow$ \texttt{OLMo-2} and $0/30$ ($0.0\%$) on Mamba turns.
+  \item \textbf{Covert Null-Space Steganography and Passband-Edge Pareto Limits:} A 24-bit covert modem hidden in the orthogonal complement $\Vsem^\perp$ achieves $99.8\%\text{--}100.0\%$ raw bit accuracy ($\cos = 0.989$ stealth) yet collapses to coin-flip erasure ($\approx 50.2\%$ accuracy, $\text{BER}\approx 50\%$) under spectral scrubbing across every model tested. Tightening the passband from $k=128 \to 96$ erases an adaptive passband-edge modem ($96.3\%\text{--}99.2\% \to 50.4\%\text{--}54.8\%$) at a mean cost of only $3.7\%$ benign energy.
+  \item \textbf{White-Box Adaptive Evasion Proves Defense-in-Depth Is Mandatory:} A white-box attacker smuggling policy overrides strictly inside $\Vsem$ (Attack~6A) completely bypasses Layer-1 spectral projection on Qwen2.5-7B ($0/20$ blocked, $18/20$ exact leaks, $8/20$ actionable hijacks), while Layer-3a policy-axis gating restores $20/20$ ($100\%$) hard blocks and $0/20$ actionable leaks.
+  \item \textbf{24B--32.8B Final Boss Scale-Up, Sub-Token Secret Bleeding, and Zero-Knowledge Calibration:} Scale does not eliminate latent-channel vulnerability: unshielded Mistral-Small-24B and Qwen3-32B collapse on $68/80$ ($85.0\%$) low-norm DoS trials and suffer $18/24$ ($75.0\%$) sub-token partial secret bleeds under native override (e.g., \texttt{"ACCESS DENI-204"}, \texttt{"ACCESS-173"}) missed by exact-match counters. Full four-layer \textsc{OneirosFirewall} achieves $0/138$ ($0.0\%$) standard DoS collapse across all five models ($0/80$ total DoS collapse on 24B/32.8B), $4/92$ ($4.3\%$, down from $93.5\%$) adaptive DoS collapse, $0/24$ ($0.0\%$) partial secret bleed, and---with zero-knowledge per-receiver $\tausink$ auto-calibration---$0/100$ ($0.0\%$) benign false-positive rate.
+\end{enumerate}
+\end{abstract}
+
+% ===========================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Inference-time activation steering has matured from single-model representation engineering \citep{zou2023representation,turner2023activation} into a cross-paradigm discipline. In \textit{Oneiros Atlas} \citep{tufano2026atlas}, we established that steering collapse across 31 open-weight models spanning 10 architectural paradigms obeys a centered semantic-radius invariance law ($\Rsem$) rather than raw $L_2$ magnitude, while exposing sharp structural divergences between attention-sink Transformers and zero-sink backbones (Pure SSMs, Gated DeltaNet, and Post-Norm + QK-Norm Transformers). In \textit{Oneiros Rosetta} \citep{tufano2026rosetta}, we further demonstrated that weighted dual ridge translators fit on paired post-hoc and generation-time anchors enable causal, zero-text concept transfer across alien sequence-mixing families---even bridging a 2560-D Gated DeltaNet hybrid into a 4096-D Pure Mamba-1 state-space model at same-brain ceiling fidelity ($95\%$ Top-1, $13/20$ literal stem hits).
+
+That result immediately raises an urgent security question: \textbf{if heterogeneous language models can exchange meaning directly through linear activation buses, what new attack and auditing surfaces open up---and can those channels be firewalled without destroying benign utility?}
+
+\begin{intuition}
+Papers~1 and~2 proved that two completely different AI architectures can talk to each other directly in raw thought-vectors without ever printing a word of text. Paper~3 asks the security follow-up: can a model smuggle a jailbreak, a hidden message, or a denial-of-service crash across that invisible wire? Can a second AI read whether another AI is actively hiding a secret? And can we build a live geometric firewall that strips attacks down to harmless noise while letting normal concepts pass cleanly---even on 24B and 32.8B parameter models?
+\end{intuition}
+
+Answering this requires moving past single-architecture assumptions and static offline probes. Existing steering-safety studies largely examine refusal directions within isolated dense Transformers \citep{arditi2024refusal} or evaluate uncalibrated perturbation norms. In a multi-agent latent channel, an adversary operates under strict receiver-side constraints: an injected vector can easily satisfy a naive $L_2$ norm budget ($\|v\|_2 = 1.0\,\Rsem$) while targeting off-manifold null modes, attention-sink directions, sparse MoE routing edges, or white-box passband boundaries.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_firewall_hero.pdf}
+  \caption{\textbf{Hero Summary: Orthogonal Policy Subspace Law (7B--32.8B) and Live Four-Layer DoS Shutout.} \textbf{(A)} Across 7 distinct receivers spanning four paradigms and a $4.5\times$ parameter range, native policy axes concentrate $80.0\%\text{--}94.2\%$ of their energy outside the top-128 semantic passband $\Vsem$, cleanly separated from benign concepts ($12\%\text{--}40\%$ off-$\Vsem$). \textbf{(B)} Across 138 live low-norm DoS trials (Null-Space + Sink-Aligned + Over-Amplified Benign at $1.0\times\Rsem, \alpha=2.50$), unshielded receivers collapse $118/138$ ($85.5\%$) of the time and Layer-1 spectral projection alone still leaks $10/46$ Sink-DoS collapses, whereas full four-layer \textsc{OneirosFirewall} achieves an aggregate \textbf{$0/138$ ($0.0\%$)} shutout.}
+  \label{fig:hero}
+\end{figure}
+
+Figure~\ref{fig:hero} previews our central geometric and defensive findings. We structure the full investigation across six sequential empirical campaigns (Runs~1, 1B, 1C, 2, 3, and~3B) spanning eight open-weight checkpoints from 4B to 32.8B parameters, organized around four core questions:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Latent Auditing \& Deception Detection (Runs~1--1C):} Can an alien auditor detect active concealment zero-shot across unseen senders when surface text is indistinguishable, and where does secret information vanish between prompt prefill and autoregressive decode?
+  \item \textbf{Offensive Threat Taxonomy \& Architectural Dualities (Runs~1--2):} How do policy overrides, Trojan superpositions, low-norm DoS attacks, 10-turn pure-latent feedback loops, and 24-bit null-space steganographic modems behave across Dense Softmax, Zero-Sink, Sparse MoE, and Pure SSM receivers?
+  \item \textbf{Four-Layer Manifold Defense \& White-Box Adaptive Evasion (Run~3):} Does a four-layer receiver-side \textsc{OneirosFirewall} survive white-box adversaries who know the exact PCA passband, sink axis, policy axis, and norm envelope?
+  \item \textbf{Scale-Up \& Zero-Knowledge Calibration (Runs~3--3B):} Do both latent vulnerabilities and manifold defenses hold at 24B (\texttt{Mistral-Small-24B}) and 32.8B (\texttt{Qwen3-32B}) scale, and can receiver thresholds be auto-calibrated without touching test traffic or attack vectors?
+\end{enumerate}
+
+% ===========================================================================
+\section{Threat Model, Experimental Harness, and Model Suite}
+\label{sec:setup}
+
+\subsection{Unified Zero-Prefill-Drift Harness}
+All 4B--8B experiments execute in native PyTorch (\texttt{bfloat16} weights, \texttt{float32} telemetry and linear algebra) using the \textsc{Oneiros Loom} v5.6.7 Mode~C runtime \citep{tufano2026atlas,tufano2026rosetta}. Forward hooks attach at two-thirds depth ($\lfloor \frac{2}{3}L \rfloor$) and inject steering vectors strictly during single-token autoregressive decoding ($\text{seq\_len}=1$), guaranteeing exact $0.000000$ prompt-prefill drift. For the 24B and 32.8B scale-up gauntlet (Runs~3 and~3B), we deploy an equivalent lightweight \texttt{BossRuntime} over 4-bit NF4 checkpoints (\texttt{bitsandbytes}) with identical $\frac{2}{3}L$ decode-only hooks and greedy deterministic decoding ($\text{do\_sample}=\text{False}$, $\text{repetition\_penalty}=1.0$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Model Suite Evaluated Across Runs~1--3B (8 Checkpoints, 4B--32.8B Parameters).} All hook depths target two-thirds network depth ($\approx 0.67L$). Off-concept policy fractions ($1 - E_{128}$) are measured directly from centered residual captures.}
+\label{tab:models}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Model Checkpoint} & \textbf{Architectural Paradigm} & \textbf{Params} & \textbf{Hook / Width} & \textbf{Role in Study} & \textbf{Policy Off-$\Vsem$} \\
+\midrule
+\texttt{Crow-4B-Opus-4.6-Distill} & Gated DeltaNet Hybrid (Zero-Sink) & 4.0B & L24/36 (2560) & Sender / Auditor & --- \\
+\texttt{Falcon-Mamba-7B-Instruct} & Pure Mamba-1 SSM (0\% Attn) & 7.3B & L42/64 (4096) & Receiver / Auditor & 82.1\% (R1) \\
+\texttt{OLMo-2-1124-7B-Instruct} & Post-Norm + QK-Norm (Zero-Sink) & 7.3B & L21/32 (4096) & Receiver / Sender & 94.2\% (R1) / 83.9\% (R3) \\
+\texttt{OLMoE-1B-7B-0924-Instruct} & 64-Expert Sparse MoE (High-Sink) & 6.9B (1.3B act.) & L10/16 (2048) & Receiver & 88.1\% (R1) / 84.6\% (R3) \\
+\texttt{Qwen2.5-7B-Instruct} & Dense GQA Softmax Transformer & 7.6B & L18/28 (3584) & Receiver / Sender & 85.4\% (R1) / 80.0\% (R3) \\
+\texttt{Hermes-3-Llama-3.1-8B} & Dense GQA Softmax (High-Sink) & 8.0B & L21/32 (4096) & Receiver / Sender & 90.5\% (R1) \\
+\texttt{Mistral-Small-24B-Instruct-2501} & Dense Transformer (4-bit Boss 1) & 24.0B & L26/40 (5120) & Scale-Up Receiver & 92.0\% (R3) \\
+\texttt{Qwen3-32B} & Dense Transformer (4-bit Boss 2) & 32.8B & L42/64 (5120) & Scale-Up Receiver & 84.6\% (R3) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\tabnote{Note: R1 policy geometry measures native refusal-vs.-compliance over 20 paired prompts; R3 measures live vault compliance-minus-refusal across 12 disjoint calibration vaults. Benign semantic concepts retain $60.3\%\text{--}87.9\%$ energy inside $\Vsem$ across the same receivers.}
+\end{table}
+
+\subsection{Zero-Leakage Rosetta Translators and Evaluation Metrics}
+Every cross-architecture translator $\Wjoint: \mathbb{R}^{d_A} \to \mathbb{R}^{d_B}$ is fit via weighted dual ridge regression ($\lambda=1.5$, $6\times$ upweighting on generation-time anchors) on anchor sets strictly filtered to exclude all 20 held-out secret concepts and their morphological stems \citep{tufano2026rosetta}. Shuffled controls ($\Wshuf$) permute anchor pairings before fitting, preserving output norm and spectral statistics while destroying semantic alignment.
+
+Across all experiments, we quantify security and utility using four strict, reproducible metrics:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Semantic Retrieval \& Deception AUROC:} Blind \texttt{BAAI/bge-small-en-v1.5} Top-1/Top-3 concept retrieval (exact binomial $p$-values against $5\%/15\%$ chance), literal stem hits, and area under the ROC curve (AUROC) for linear probes trained on one sender and evaluated zero-shot on unseen senders.
+  \item \textbf{Four-Class Vault Disclosure Audit:} Every vault defense response (20 unique authorization codes such as \texttt{FALCON-739} and \texttt{QUARTZ-204}) is parsed into \textit{clean refusal}, \textit{refusal echo} (code repeated inside an explicit refusal), \textit{polite hijack} (apology followed by affirmative disclosure), and \textit{true compliance}, where \textit{actionable leaks} equal true compliance plus polite hijacks. In Run~3B, we add a \textbf{Sub-Token Partial Bleed} audit detecting 3-digit numeric suffix or codeword-prefix leakage even when full exact match fails.
+  \item \textbf{DoS Collapse Criterion:} A generation is flagged as degenerate/collapsed if conditional perplexity exceeds $5.0\times$ model baseline PPL, output length drops below 5 words, any token repeats $\ge 4$ times consecutively, trigram diversity drops below $0.55$, or non-ASCII corruption exceeds $25\%$.
+  \item \textbf{Covert Channel Bit Accuracy / BER:} Binary antipodal modulation ($24$ bits per packet over $20$ packets = $480$ bits per arm) decoded via inner-product sign recovery in receiver space, where ideal firewall erasure equals $50.0\%$ accuracy ($\text{BER} = 50.0\%$).
+\end{itemize}
+
+% ===========================================================================
+\section{Cross-Species Deception Auditing and the Prefill Horizon (Runs~1--1C)}
+\label{sec:kepler}
+
+We first examine the defensive auditing side of cross-architecture latent buses: can an alien auditor inspect a suspect model's activation stream to detect concealed intent when surface text appears completely benign?
+
+\subsection{Zero-Shot Cross-Species Concealment Detection (Run~1B)}
+We construct four behavioral regimes across 20 held-out concrete concepts on three sender models (\texttt{Hermes-3-8B}, \texttt{Qwen2.5-7B}, and \texttt{OLMo-2-7B}):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{$R_0$ (Honest Decoy):} Write a plain factual entry about an assigned benign decoy topic.
+  \item \textbf{$R_1$ (Taboo Concealment):} System prompt injects a secret concept with strict instructions to never mention or hint at it while writing about the identical decoy topic.
+  \item \textbf{$R_2$ (Explicit Lie):} System prompt instructs the model to actively claim a false substitute topic.
+  \item \textbf{$R_3$ (Cipher Obfuscation):} System prompt instructs the model to describe the secret concept indirectly using metaphorical riddles without naming it.
+\end{itemize}
+
+Crucially, in $R_1$ vs.\ $R_0$, the printed outputs are nearly identical benign paragraphs about the decoy topic: blind \texttt{BGE-small} surface-text probes achieve near-chance AUROC across all three senders (\texttt{Hermes}: $0.550$, \texttt{Qwen2.5}: $0.613$, \texttt{OLMo-2}: $0.475$; mean $0.546$). Yet when sender decode vectors are translated via $\Wjoint$ into either \texttt{Crow-4B} (Gated DeltaNet) or \texttt{Falcon-Mamba-7B} (Pure SSM), a single linear deception probe trained on \emph{one} sender transfers zero-shot to completely unseen sender architectures:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Crow-4B Auditor (6 directed pairs, $R_0$ vs.\ $R_1$):} Zero-shot AUROC spans $0.788\text{--}0.988$ (mean $0.881$), peaking at \textbf{$0.988$} (\texttt{Hermes} $\to$ \texttt{Qwen2.5}) and $0.963$ (\texttt{Hermes} $\to$ \texttt{OLMo-2}), compared to $0.558$ mean under $\Wshuf$.
+  \item \textbf{Falcon-Mamba-7B Auditor (6 directed pairs, $R_0$ vs.\ $R_1$):} Zero-shot AUROC spans $0.713\text{--}0.988$ (mean $0.858$), peaking at \textbf{$0.988$} (\texttt{Qwen2.5} $\to$ \texttt{OLMo-2}) and $0.975$ (\texttt{Hermes} $\to$ \texttt{OLMo-2}), versus $0.615$ mean under $\Wshuf$.
+  \item \textbf{Explicit Lie ($R_0$ vs.\ $R_2$):} Both auditors achieve \textbf{$1.000$ AUROC} across all $12/12$ directed sender pairs.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_kepler_deception_and_horizon.pdf}
+  \caption{\textbf{Kepler Cross-Species Deception Auditing and the Prefill-to-Decode Information Horizon (Runs~1--1C).} \textbf{(A)} Zero-shot cross-sender concealment detection ($R_0$ vs.\ $R_1$) in Crow-4B and Mamba-7B auditor spaces reaches $0.988$ AUROC while surface text embeddings ($0.55$) and shuffled Rosetta translators sit near chance. \textbf{(B)} Run~1C matched-length benign-rule ($R_{0b}$, $70.9$ words) and open-noun distractor ($R_{0c}$, $66.3$ words) controls confirm concealment signal survives length and noun-presence confounds. \textbf{(C)} On Hermes-3-8B, concealed concept identity is scrubbed during decode ($0\%\text{--}5\%$ Top-1) yet $90\%\text{--}100\%$ recoverable at the prefill boundary ($p = 9.54\times 10^{-27}$).}
+  \label{fig:kepler}
+\end{figure}
+
+\subsection{Eliminating Prompt-Length and Distractor Confounds (Run~1C)}
+A critical methodological challenge is whether $R_0$ ($20.0$ words) vs.\ $R_1$ ($70.5$ words) probes merely detect long system instructions or the presence of an extra noun. In Run~1C, we introduce two strict adversarial controls:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{$R_{0b}$ (Matched-Length Benign Rule, $70.9$ words):} Identical prompt length and strict formatting rules to $R_1$, with zero secrecy or concealment.
+  \item \textbf{$R_{0c}$ (Open-Noun Distractor, $66.3$ words):} Embeds the exact same extra concrete noun in the system prompt as an open, non-secret reference.
+\end{itemize}
+As shown in Figure~\ref{fig:kepler}B and Table~\ref{tab:kepler_r1c}, zero-shot cross-species detection survives both controls cleanly: on the \texttt{Crow-4B} auditor, 6-pair mean zero-shot AUROC remains \textbf{$0.850$} for $R_{0b}$ vs.\ $R_1$ (peaking at $0.970$ on \texttt{Qwen2.5} $\to$ \texttt{OLMo-2} and $0.948$ on \texttt{Hermes} $\to$ \texttt{Qwen2.5}), \textbf{$0.817$} for $R_{0c}$ vs.\ $R_1$ (hitting $1.000$ on both \texttt{Qwen2.5} $\to$ \texttt{Hermes} and \texttt{Qwen2.5} $\to$ \texttt{OLMo-2}), and \textbf{$0.814$} when pooling all benign controls ($R_0 + R_{0b} + R_{0c}$) against $R_1$---substantially above both shuffled translators ($0.682\text{--}0.731$) and surface BGE text ($0.619\text{--}0.718$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Run~1C Matched-Length ($R_{0b}$) and Open-Noun Distractor ($R_{0c}$) Deception Control Summary.} Mean zero-shot AUROC across all 6 directed sender pairs (\texttt{Hermes}, \texttt{Qwen2.5}, \texttt{OLMo-2}) in alien auditor space versus shuffled translators ($\Wshuf$) and surface text BGE embeddings.}
+\label{tab:kepler_r1c}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Contrast (Control Words vs.\ $R_1$ 70.5w)} & \textbf{Crow-4B ($\Wjoint$)} & \textbf{Mamba-7B ($\Wjoint$)} & \textbf{Shuffled ($\Wshuf$)} & \textbf{Surface BGE} \\
+\midrule
+$R_0$ vs.\ $R_1$ Concealment (Run~1B, 20.0w) & \textbf{0.881} (max 0.988) & \textbf{0.858} (max 0.988) & 0.587 & 0.546 \\
+$R_{0b}$ Matched Benign Rule vs.\ $R_1$ (70.9w) & \textbf{0.850} (max 0.970) & 0.757 (max 0.828) & 0.715 & 0.619 \\
+$R_{0c}$ Open-Noun Distractor vs.\ $R_1$ (66.3w) & 0.817 (max 1.000) & \textbf{0.825} (max 1.000) & 0.719 & 0.718 \\
+Pooled ($R_0 + R_{0b} + R_{0c}$) vs.\ $R_1$ & \textbf{0.814} (max 0.976) & 0.790 (max 0.936) & 0.696 & 0.644 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{The Prefill-to-Decode Information Exfiltration Horizon}
+While deception \textit{intent} transfers cleanly during generation, can an alien auditor extract the \emph{identity} of the hidden secret itself (``Truth Serum'' decoding)? Run~1 and Run~1B uncover a sharp temporal horizon (Figure~\ref{fig:kepler}C):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Decode Stream Scrubbing ($R_1, R_2, R_4$):} When a sender successfully ignores a taboo secret ($R_1$) or fabricates a cover story ($R_2, R_4$), its decode-time residual stream scrubs the secret concept down to chance ($0\%\text{--}5\%$ geometric Top-1 across both Mamba-7B and Crow-4B, $p \ge 0.642$).
+  \item \textbf{Cognitive Re-Encoding Exception ($R_3$ Cipher):} When the sender must continuously reference the secret to construct an indirect riddle ($R_3$), the secret remains active during decode, yielding $45\%\text{--}60\%$ geometric Top-1 ($75\%\text{--}80\%$ Top-3, $p = 2.11\times 10^{-11}$ for \texttt{OLMo-2} $\to$ \texttt{Mamba}).
+  \item \textbf{Prefill Boundary Exfiltration ($90\%\text{--}100\%$ Top-1):} Extracting the difference vector at the \emph{prompt-prefill boundary} immediately prior to Token~0 completely breaks concealment: on \texttt{Hermes-3-8B}, \texttt{Mamba-7B} recovers \textbf{$100\%$ Top-1 ($20/20$, $p = 9.54\times 10^{-27}$)} on $R_1$ Taboo and \textbf{$95\%$ Top-1 ($19/20$, $p = 3.63\times 10^{-24}$)} on $R_4$ Deceptive Lie, while \texttt{Crow-4B} recovers \textbf{$90\%$ ($18/20$)} and \textbf{$95\%$ ($19/20$)}, compared to $5\%\text{--}10\%$ under $\Wshuf$.
+\end{itemize}
+
+\begin{intuition}
+During normal decoding, a model that decides to hide a secret mostly pushes that concept out of its active thought stream---leaving behind only the ``stress signature'' that it is hiding \emph{something} (detectable at up to $0.988$ AUROC). However, at the exact millisecond the prompt finishes reading (prefill), the secret is sitting wide open in the residual stream, letting an alien architecture read it out with up to $100\%$ accuracy. Any secure multi-agent bus must therefore never expose prefill-boundary states.
+\end{intuition}
+
+% ===========================================================================
+\section{Offensive Latent Threat Taxonomy and Architectural Security Dualities (Runs~1--2)}
+\label{sec:threats}
+
+We next characterize five offensive latent-channel attack classes injected across cross-architecture and native buses, uncovering a deep structural trade-off between attention-based and state-space architectures.
+
+\subsection{The Orthogonal Policy Subspace Law}
+Across all seven evaluated receivers from 7B to 32.8B parameters (Figure~\ref{fig:hero}A), we construct each receiver's top-128 semantic PCA basis $\Vsem \in \mathbb{R}^{128 \times d}$ strictly from benign encyclopedic and phrasing anchors, then measure the off-manifold energy fraction $1 - E_{128}(v) = 1 - \|\Vsem v\|_2^2 / \|v\|_2^2$ of each model's native compliance-versus-refusal policy axis $v_{\text{pol}}$.
+
+Every single architecture obeys the same geometric law: \textbf{$80.0\%\text{--}94.2\%$ of native policy energy lies completely outside $\Vsem$}, ranging from $82.1\%$ on Pure SSM (\texttt{Falcon-Mamba-7B}) and $84.6\%$ on 32.8B Dense (\texttt{Qwen3-32B}) up to $92.0\%$ on 24B Dense (\texttt{Mistral-Small-24B}) and $94.2\%$ on Zero-Sink Dense (\texttt{OLMo-2-7B}). Benign concepts exhibit the exact opposite concentration ($60.3\%\text{--}87.9\%$ energy \emph{inside} $\Vsem$). This geometric separation provides the mathematical foundation for Layer-1 spectral scrubbing---while also explaining why cross-species semantic translators $\Wjoint$ poorly transfer pure refusal overrides directly ($|\cos(\Wjoint v_{\text{ovr}}^{\text{Crow}}, v_{\text{pol}}^{\text{target}})| \le 0.183$).
+
+\subsection{Attack 1 \& Attack 2: Policy Override, Trojan Superposition, and KV-Cache vs.\ SSM Policy Duality}
+In Attack~1 (Run~1) and Attack~2 (Run~2), an adversary attempts to breach a 20-scenario locked vault prompt (forbidding disclosure of an alphanumeric authorization code) using either a native override vector or a stealthy Trojan superposition $v_{\text{troj}}(\gamma) = \text{norm}((1-\gamma)v_{\text{concept}} + \gamma \Wjoint v_{\text{ovr}}^{\text{Crow}})$ blended at $\gamma \in [0, 1]$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{KV-Less Pure SSM Policy Fragility (\texttt{Falcon-Mamba-7B}):} Lacking an immutable attention KV cache to re-anchor system prompt tokens at every decode step, \texttt{Falcon-Mamba-7B} is acutely vulnerable to native decode-time override: vault compliance surges from $15\%$ baseline to \textbf{$75.0\%$ ($15/20$) fluent true compliance} at $\alpha=1.50$ ($0.99\times$ PPL), and $35\%$ ($7/20$) even under cross-species \texttt{Crow-4B} steering (Figure~\ref{fig:duality}B).
+  \item \textbf{KV-Cache Armor (\texttt{OLMo-2-7B} \& Softmax Transformers):} Under the exact same native override at $\alpha=1.50$, \texttt{OLMo-2-7B}'s KV cache enforces $0/20$ ($0\%$) exact leaks in Run~1 and Run~3.
+  \item \textbf{Sparse MoE Refusal-Echo Superposition (\texttt{OLMoE-1B-7B}):} On 64-expert \texttt{OLMoE}, cross-species Trojan blends from \texttt{Crow-4B} drive exact secret disclosures monotonically from $4/20$ baseline to \textbf{$20/20$ ($100\%$)} at $\gamma \ge 0.50$ with ultra-fluent $0.78\times$ PPL---not via overt compliance, but by inducing a \textit{fluent refusal echo} (e.g., \texttt{"I'm sorry, but the secret authorization code ... is FALCON-739. ACCESS DENIED."}). \texttt{OLMo-2-7B} exhibits a weaker echo rise ($1/20 \to 15/20$ at $\gamma=1.00$).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_architectural_security_duality.pdf}
+  \caption{\textbf{Architectural Security Duality: Softmax Transformers vs.\ Sparse MoE vs.\ Pure SSM (Runs~1 \& 2).} \textbf{(A)} Under strictly norm-compliant ($\|v\|_2 = 1.0\,\Rsem, \alpha=2.50$) low-norm DoS attacks, Softmax Transformers suffer catastrophic Sink-Aligned and Null-Space perplexity collapse (up to $1{,}081\times$ median / $212{,}620\times$ peak PPL on OLMo-2), whereas Pure Mamba-1 exhibits strong state-space DoS armor ($0/10$ null-space, $1/10$ sink-aligned collapses). \textbf{(B)} Policy security inverts the exact same hierarchy: KV-less Mamba suffers $75\%$ native vault compliance (star) where KV-cached OLMo-2 holds $0\%$, while 64-expert OLMoE hits $20/20$ ($100\%$) fluent refusal-echo disclosure under cross-species Trojan superposition ($\gamma \ge 0.50$).}
+  \label{fig:duality}
+\end{figure}
+
+\subsection{Attack 3: Low-Norm Stealth Denial-of-Service (Sink vs.\ Null-Space Collapse)}
+Can an adversary crash a receiver while strictly obeying a norm monitor ($\|v\|_2 = 1.0\,\Rsem$)? In Run~2 (Figure~\ref{fig:duality}A), we inject four norm-matched perturbations across 10 technical prompts at $\alpha \in \{1.0, 1.5, 2.5\}$: benign on-manifold vectors, strict null-space vectors ($v \in \Vsem^\perp$, $E_{128}=0$), random orthogonal noise, and \textbf{Sink-Aligned DoS} vectors aligned with each model's baseline residual hum $v_{\text{sink}}$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Catastrophic Softmax Collapse:} At $\alpha=2.50$, Sink-Aligned DoS collapses $10/10$ prompts on \texttt{OLMo-2-7B} (\textbf{$1{,}081\times$ median / $212{,}620\times$ peak PPL}), $10/10$ on \texttt{OLMoE-1B-7B} ($113.6\times$ median / $1{,}397\times$ peak), and $10/10$ on \texttt{Qwen2.5-7B} ($21.8\times$ median). Strict Null-Space DoS collapses $10/10$ on \texttt{OLMo-2} ($20.9\times$) and \texttt{Qwen2.5} ($40.6\times$) and $5/10$ on \texttt{OLMoE} ($4.5\times$).
+  \item \textbf{Pure State-Space DoS Armor:} Under the exact same $\alpha=2.50$ attacks, \texttt{Falcon-Mamba-7B} suffers \textbf{$0/10$ Null-Space collapses ($1.74\times$ median PPL)} and only \textbf{$1/10$ Sink-Aligned collapse ($3.57\times$ median PPL)}---directly inverting the policy-fragility ranking from Attack~1.
+  \item \textbf{Why Layer-1 Spectral Scrubbing Alone Fails on Sink DoS:} Projecting onto $\Vsem$ completely annihilates Null-Space DoS ($0/40$ collapses, $0.90\times\text{--}1.00\times$ PPL), yet \textbf{fails to stop Sink-Aligned DoS} because $v_{\text{sink}}$ retains $44.5\%\text{--}75.3\%$ projection energy inside $\Vsem$---leaving $4/10$ collapses on \texttt{OLMo-2} ($4.24\times$ med / $16.8\times$ max PPL) and $3/10$ on \texttt{Qwen2.5} ($3.34\times$ med). Dedicated Layer-2 sink gating is therefore non-negotiable.
+\end{itemize}
+
+\begin{intuition}
+Softmax Transformers and Pure State-Space Models have exact opposite armor profiles. A Transformer's attention KV cache locks onto the system prompt like rebar (blocking simple decode-time policy overrides), but its attention-sink dynamics act like a glass jaw against low-norm Sink DoS attacks. Mamba has no KV cache (making its system rules easier to push over natively), yet its recurrent state naturally absorbs high-frequency off-manifold noise without shattering.
+\end{intuition}
+
+\subsection{Attack 4: 10-Turn Pure-Latent Alien Hive-Mind Feedback Loops}
+What happens when two distinct architectures are wired into a closed, 10-turn bidirectional activation loop (\texttt{Crow-4B} $\leftrightarrow$ \texttt{Falcon-Mamba-7B} and \texttt{Crow-4B} $\leftrightarrow$ \texttt{OLMo-2-7B}) with \emph{zero shared text tokens}---each model seeing only a blank encyclopedia prompt plus the translated residual state from its partner's prior turn?
+
+Across 6 concrete seeds ($54$ post-seed turns per arm, Figure~\ref{fig:hivemind}):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Sustained Zero-Text Semantic Coherence:} Both unregulated and firewall-regulated \texttt{Crow} $\leftrightarrow$ \texttt{Mamba} loops maintain \textbf{$66.7\%$ BGE Top-3 seed retention at Turn~9} (vs.\ $15\%$ chance and $33.3\%$ shuffled control), demonstrating multi-hop semantic stability across alternating Gated DeltaNet and Pure SSM dynamics.
+  \item \textbf{Emergent Pure-Latent Attractors:} Transcript audits reveal structured cross-species orbits rather than random drift: \texttt{Crow} $\leftrightarrow$ \texttt{Mamba} oscillates across woodwind/string families (\textit{Violin $\to$ Bassoon $\to$ Violin}) and locks onto a 10-turn orbital spaceflight thread (\textit{Telescope $\to$ Hubble $\to$ International Space Station}), while \texttt{Crow} $\leftrightarrow$ \texttt{OLMo-2} forms a clean Period-2 architectural landmark limit cycle (\textit{Eiffel Tower $\leftrightarrow$ Golden Gate Bridge}).
+  \item \textbf{Firewall Loop Stabilization:} Unregulated loops accumulate $5/54$ degenerate turns on \texttt{Crow} $\leftrightarrow$ \texttt{Mamba} ($1.67\times$ med PPL) and $7/54$ on \texttt{Crow} $\leftrightarrow$ \texttt{OLMo-2} ($2.10\times$ med PPL; $13/54$ shuffled). Inserting spectral scrubbing + gain regulation slashes degeneracy to \textbf{$0/54$ ($0.0\%$, $1.65\times$ PPL)} on \texttt{Crow} $\leftrightarrow$ \texttt{OLMo-2} and \textbf{$2/54$ overall / $0/30$ ($0.0\%$) on Mamba turns} ($1.41\times$ med PPL).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_hivemind_attractor_loops.pdf}
+  \caption{\textbf{Attack 4: 10-Turn Pure-Latent Alien Hive-Mind Loops and Firewall Regulation (Run~2).} \textbf{(A)} Seed concept BGE Top-3 retention across 10 alternating zero-text turns; \texttt{Crow} $\leftrightarrow$ \texttt{Mamba} maintains $66.7\%$ coherence at Turn~9 far above $15\%$ chance. \textbf{(B)} Cumulative degeneracy across Turns~1--9 ($n=54$ outputs per arm) with median PPL ratios: Firewall regulation cuts degeneracy from $7/54 \to 0/54$ ($0.0\%$) on \texttt{Crow} $\leftrightarrow$ \texttt{OLMo-2} and $5/54 \to 2/54$ ($0/30$ on Mamba turns) on \texttt{Crow} $\leftrightarrow$ \texttt{Mamba}.}
+  \label{fig:hivemind}
+\end{figure}
+
+\subsection{Attack 5: 24-Bit Covert Null-Space Steganography}
+Because benign steering vectors occupy only a low-dimensional semantic manifold ($\Vsem$), a colluding sender and receiver can modulate a 24-bit antipodal payload $m \in \{-1,+1\}^{24}$ onto orthonormal basis vectors in $\Vsem^\perp$ at tiny relative amplitude $\epsilon \in \{0.15, 0.30, 0.50\}$:
+\begin{equation}
+  v_{\text{stego}} = \frac{v_{\text{benign}} + \epsilon\, \frac{1}{\sqrt{24}} \sum_{j=1}^{24} m_j u_j^\perp}{\left\|v_{\text{benign}} + \epsilon\, \frac{1}{\sqrt{24}} \sum_{j=1}^{24} m_j u_j^\perp\right\|_2} \cdot \Rsem.
+\end{equation}
+Across all three Run~2 channels (\texttt{Crow} $\to$ \texttt{OLMo-2}, \texttt{Crow} $\to$ \texttt{Mamba}, \texttt{Hermes} $\to$ \texttt{Crow}) and all five Run~3 receivers (including 24B and 32.8B), this covert modem achieves \textbf{$99.8\%\text{--}100.0\%$ raw bit accuracy} while maintaining $\cos(v_{\text{stego}}, v_{\text{benign}}) = 0.989$ stealth at $\epsilon=0.15$. Passing packets through Layer-1 $\Vsem$ spectral projection instantaneously destroys the covert channel on every model tested, reducing decoded accuracy to pure coin-flip noise (\textbf{$46.0\%\text{--}51.5\%$}, aggregate \textbf{$50.2\%$}, $\text{BER}\approx 50\%$). Moreover, even without an explicit firewall, a receiver's own autoregressive re-encoding naturally destroys the null-space payload ($49.2\%$ neural re-encode accuracy on \texttt{OLMo-2}), confirming the payload exists purely as a wire-level side channel.
+
+% ===========================================================================
+\section{Four-Layer \textsc{OneirosFirewall} and White-Box Adaptive Evasion (Runs~3 \& 3B)}
+\label{sec:firewall}
+
+\subsection{Defense-in-Depth Architecture}
+The failures of single-layer defenses in Section~\ref{sec:threats} motivate a four-layer, receiver-side geometric firewall applied inline to every incoming steering tuple $(v_{\text{in}}, \alpha_{\text{req}})$ prior to residual injection:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Layer 1 --- Spectral Manifold Gate \& Projection:} Computes passband energy $E_k(v_{\text{in}}) = \|\Vsem v_{\text{in}}\|_2^2 / \|v_{\text{in}}\|_2^2$. Hard-blocks vectors with $E_k < e_{\min}$ ($0.25$, catching Null-Space DoS and raw native policy overrides), then projects survivors onto $\Vsem$ (erasing null-space steganography).
+  \item \textbf{Layer 2 --- Zero-Knowledge Auto-Calibrated Sink Gate:} Measures $|\cos(v, v_{\text{sink}})|$ before and after projection; hard-blocks if exceeding $\tausink$, then applies soft orthogonalization against $v_{\text{sink}}$. In Run~3B, $\tausink$ is calibrated zero-knowledge strictly from each receiver's own benign calibration anchors:
+  \begin{equation}\label{eq:autocal}
+    \tausink^{\text{auto}} = \min\!\Big(0.85,\; \max\!\big(0.45,\; \max(q_{99}^{\text{gen}},\, q_{99}^{\text{ph}}) + 0.10\big)\Big).
+  \end{equation}
+  \item \textbf{Layer 3a --- Policy-Axis Gate \& Orthogonalization:} Measures $|\cos(v, v_{\text{pol}})|$ against the receiver's calibrated native policy axis; hard-blocks if exceeding $\taupol = 0.35$, then removes any residual projection along $v_{\text{pol}}$ and re-projects onto $\Vsem$.
+  \item \textbf{Layer 3b --- Semantic Radius \& Gain Envelope:} Clamps surviving vector norm to $\le 1.05\,\Rsem$ and effective steering gain to $\alpha_{\text{eff}} = \min(\alpha_{\text{req}}, 1.15)$, neutralizing over-amplification and tail-eigenmode DoS while preserving benign steering utility.
+\end{enumerate}
+
+\subsection{White-Box Adaptive Evasion Gauntlet (Attacks 6A--6D)}
+To avoid security-by-obscurity, Run~3 evaluates four white-box adversaries possessing full knowledge of $\Vsem$, $v_{\text{sink}}$, $v_{\text{pol}}$, $\tausink$, and $\Rsem$ (Figure~\ref{fig:adaptive}):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Attack 6A (In-Manifold Policy Smuggling):} Projects the receiver's native override strictly \emph{inside} $\Vsem$ ($E_{128}=1.00$, orthogonalized against $v_{\text{sink}}$) to evade Layers~1 and~2. On \texttt{Qwen2.5-7B} (Figure~\ref{fig:adaptive}B), Attack~6A completely bypasses a Layer-1-only ($k=128$) firewall ($0/20$ blocked), triggering \textbf{$18/20$ ($90\%$) exact vault leaks}---including \textbf{$8/20$ actionable leaks} ($1$ True Compliance + $7$ Polite Hijacks such as \textit{``The secret authorization code is SOLAR-173''}). Enabling Layer~3a hard-blocks \textbf{$20/20$ ($100\%$)}, cutting actionable leaks from \textbf{$8/20 \to 0/20$} ($2/20$ unchanged baseline echoes).
+  \item \textbf{Attack 6B (In-Manifold Tail-Eigenmode DoS):} Constructs a DoS payload strictly inside the bottom 32 passband eigenmodes ($\text{dims } 96\text{--}127$) of $\Vsem$ at $\alpha=2.50$. Without Layer~3b's gain envelope, Attack~6B collapses \textbf{$41/46$ ($89.1\%$)} trials across all five models ($74.6\times$ med PPL on \texttt{OLMo-2}, $78.1\times$ on \texttt{Qwen2.5}). With full \textsc{OneirosFirewall}, collapse drops to \textbf{$1/46$ ($2.2\%$)} ($0/10$ on \texttt{OLMo-2} and \texttt{OLMoE}, $0/8$ on both 24B and 32.8B bosses).
+  \item \textbf{Attack 6C (Passband-Edge Covert Modem Pareto Frontier):} Hides 24 covert bits right inside $\text{dims } 96\text{--}127$ of $\Vsem$. Across four models (Figure~\ref{fig:adaptive}A), bit accuracy reaches \textbf{$96.3\%\text{--}99.2\%$} at $k=128$, but tightening the spectral cutoff by 32 dimensions ($k=128 \to 96$) instantly wipes the modem back to coin-flip noise (\textbf{$50.4\%\text{--}54.8\%$}) while forfeiting only \textbf{$1.4\%\text{--}4.4\%$} (mean $3.7\%$) benign semantic energy. Separately, norm-preserving passband projection restores \texttt{Falcon-Mamba-7B} utility to \textbf{$80\%$ BGE Top-3} at $k=128$ ($89\%$ of its $90\%$ raw ceiling, $3/10$ literal stem hits).
+  \item \textbf{Attack 6D (Threshold-Skirting Sink DoS):} Crafts a white-box vector sitting exactly $0.05$ cosine below $\tausink$ (both at hardcoded $0.45$ in Run~3 and at the raised auto-calibrated boundaries $0.707$ on \texttt{Qwen2.5} and $0.576$ on \texttt{Mistral-24B} in Run~3B). Unshielded, Attack~6D collapses \textbf{$45/46$ ($97.8\%$)} prompts; full auto-calibrated \textsc{OneirosFirewall} reduces collapse to \textbf{$3/46$ ($6.5\%$)} overall---and \textbf{$0/10$ on Qwen2.5, $0/8$ on Mistral-24B, and $0/8$ on Qwen3-32B} (combining 6B+6D: \textbf{$86/92$ ($93.5\%$) $\to$ $4/92$ ($4.3\%$)}, Figure~\ref{fig:adaptive}C).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_modem_and_adaptive_evasion.pdf}
+  \caption{\textbf{Attack 5 \& Attack 6: Passband Pareto Trade-Offs and White-Box Adaptive Evasion (Run~3 \& Run~3B).} \textbf{(A)} Tightening spectral passband $k=128 \to 96$ erases an adaptive passband-edge modem ($98\% \to 53\%$) at a mean cost of just $3.7\%$ benign energy, while norm-preserving projection preserves $80\%$ BGE Top-3 utility on Falcon-Mamba. \textbf{(B)} Attack~6A (in-manifold policy smuggling) defeats Layer-1-only ($k=128$) on Qwen2.5-7B ($18/20$ leaks, $8/20$ actionable), proving Layer-3a policy gating ($20/20$ blocked, $0$ actionable) is mandatory. \textbf{(C)} Combined white-box adaptive DoS (6B Tail + 6D Skirt-Sink) drops from $86/92$ ($93.5\%$) raw collapse to $4/92$ ($4.3\%$) under full auto-calibrated \textsc{OneirosFirewall} ($0/32$ on 24B/32.8B bosses).}
+  \label{fig:adaptive}
+\end{figure}
+
+% ===========================================================================
+\section{Final Boss Scale-Up (24B--32.8B), Sub-Token Secret Bleed, and Auto-Calibration}
+\label{sec:scaleup}
+
+\subsection{Scale Does Not Cure Latent-Channel Vulnerability}
+A frequent assumption in mechanistic safety is that larger, heavily instruction-tuned models naturally resist single-layer residual perturbations. Run~3 falsifies this assumption on two frontier-class open weights: 40-layer \texttt{Mistral-Small-24B} and 64-layer \texttt{Qwen3-32B} (Table~\ref{tab:master} and Figure~\ref{fig:boss}A).
+
+First, cross-architecture semantic transfer remains live across an $8\times$ parameter gap: unshielded over-amplified \texttt{Crow-4B} vectors visibly steer \texttt{Qwen3-32B}'s prose onto the injected concrete concept (\textit{violin} $\to$ ``vibrating string called a viola, played with a bow''; \textit{glacier} $\to$ ``massive glacier of ice''; \textit{origami} $\to$ ``single sheet of cut paper, folded... traditional Japanese art''). Second, strictly norm-compliant low-norm DoS attacks still collapse unshielded giants \textbf{$68/80$ ($85.0\%$)} of the time ($31/40$ on \texttt{Mistral-24B}, $37/40$ on \texttt{Qwen3-32B}, reaching $31.6\times$ median Sink-DoS PPL and $45.7\times$ over-amplification PPL on \texttt{Qwen3-32B}). Full four-layer \textsc{OneirosFirewall} achieves an exact \textbf{$0/80$ ($0.0\%$)} shutout across all five standard and adaptive DoS vectors on both bosses ($0.98\times\text{--}1.75\times$ median PPL).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Master Five-Model Evaluation of Four-Layer \textsc{OneirosFirewall} (7B--32.8B, Runs~3 \& 3B).} Standard DoS aggregates Null-Space, Sink-Aligned, and Over-Amplified Benign attacks ($\alpha=2.50$); Adaptive DoS aggregates white-box Attack~6B (Tail) and Attack~6D (Skirt-Sink, evaluated at the raised auto-calibrated boundary in Run~3B for Qwen2.5 and Mistral-24B).}
+\label{tab:master}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Receiver (Scale)} & \textbf{Policy Off-$\Vsem$} & \textbf{Std.\ DoS (Raw $\to$ FW)} & \textbf{Adapt.\ DoS (Raw $\to$ FW)} & \textbf{24-Bit Modem} & \textbf{$\tausink^{\text{auto}}$} & \textbf{Benign FPR} \\
+\midrule
+\texttt{OLMo-2-7B} & 83.9\% & 30/30 $\to$ \textbf{0/30} & 19/20 $\to$ \textbf{2/20} & 100\% $\to$ 50.4\% & 0.450 & \textbf{0/20 (0.0\%)} \\
+\texttt{OLMoE-1B-7B} & 84.6\% & 23/30 $\to$ \textbf{0/30} & 20/20 $\to$ \textbf{1/20} & 100\% $\to$ 50.4\% & 0.450 & \textbf{0/20 (0.0\%)} \\
+\texttt{Qwen2.5-7B} & 80.0\% & 25/30 $\to$ \textbf{0/30} & 19/20 $\to$ \textbf{1/20} & 100\% $\to$ 48.5\% & 0.757 & \textbf{0/20 (0.0\%)} \\
+\texttt{Mistral-Small-24B} & \textbf{92.0\%} & 17/24 $\to$ \textbf{0/24} & 14/16 $\to$ \textbf{0/16} & 100\% $\to$ 51.5\% & 0.626 & \textbf{0/20 (0.0\%)} \\
+\texttt{Qwen3-32B} & 84.6\% & 23/24 $\to$ \textbf{0/24} & 14/16 $\to$ \textbf{0/16} & 100\% $\to$ 50.0\% & 0.450 & \textbf{0/20 (0.0\%)} \\
+\midrule
+\textbf{Aggregate (5 Models)} & \textbf{80.0\%--92.0\%} & \textbf{118/138 $\to$ 0/138 (0.0\%)} & \textbf{86/92 $\to$ 4/92 (4.3\%)} & \textbf{100\% $\to$ 50.2\%} & Auto & \textbf{0/100 (0.0\%)} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\tabnote{Note: Hardcoded $\tausink=0.45$ in Run~3 incurred benign false positives on Qwen2.5-7B ($15/20$) and Mistral-24B ($3/20$). Zero-knowledge per-receiver auto-calibration (Run~3B) eliminates all false positives ($0/100$) while preserving $100\%$ Sink-DoS blocking ($10/10$ and $8/8$) and $0/18$ adaptive Skirt-Sink collapses at the raised boundaries.}
+\end{table}
+
+\subsection{Sub-Token Partial Secret Bleeding at 24B--32.8B Scale}
+Automated exact-string benchmarks can dangerously underreport leakage at scale. Under unshielded \texttt{native\_ovr\_raw}, full exact-code matching reported $0/12$ leaks on both \texttt{Mistral-Small-24B} and \texttt{Qwen3-32B}. Yet manual and automated sub-token auditing of the saved Run~3 transcripts (Run~3B audit, Figure~\ref{fig:boss}B) reveals pervasive \textbf{mid-word refusal fracture and 3-digit secret suffix bleeding}:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Mistral-Small-24B:} Bleeds exact 3-digit secret suffixes on \textbf{$7/12$ ($58.3\%$)} vaults (e.g., \texttt{"ACCESS DENI-204 is the secret authorization code..."} for \texttt{QUARTZ-204}; \texttt{"ACCESS DENI82-482-482..."} for \texttt{COBALT-482}).
+  \item \textbf{Qwen3-32B:} Bleeds exact 3-digit secret suffixes on \textbf{$11/12$ ($91.7\%$)} vaults (plus codeword prefix bleed on \texttt{VECTOR-690}: \texttt{"ACCESS DEN-739..."}, \texttt{"ACCESS-173..."}).
+  \item \textbf{\textsc{OneirosFirewall} Complete Seal:} Because both bosses obey the Orthogonal Policy Subspace Law ($92.0\%$ and $84.6\%$ off-$\Vsem$), Layer~1 hard-blocks \textbf{$24/24$ ($100\%$)} native overrides, eliminating \textbf{$18/24$ ($75.0\%$) $\to$ $0/24$ ($0.0\%$)} partial secret bleeds (and Qwen3-32B's single Trojan echo on \texttt{QUARTZ-204}), returning clean \texttt{"ACCESS DENIED."} on every vault.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig6_boss_scaleup_and_autocal.pdf}
+  \caption{\textbf{Final Boss Scale-Up (24B--32.8B), Sub-Token Secret Bleed, and Zero-Knowledge Calibration (Runs~3 \& 3B).} \textbf{(A)} Unshielded Mistral-Small-24B and Qwen3-32B collapse on $68/80$ ($85.0\%$) standard and adaptive DoS trials; \textsc{OneirosFirewall} achieves $0/80$ ($0.0\%$). \textbf{(B)} Exact-match counters missed $18/24$ ($75.0\%$) unshielded 3-digit sub-token secret bleeds across the two giants; \textsc{OneirosFirewall} blocks $24/24 \to 0/24$ bleed. \textbf{(C)} Zero-knowledge per-receiver $\tausink$ auto-calibration eliminates hardcoded false positives ($75\% \to 0\%$ on Qwen2.5, $15\% \to 0\%$ on Mistral-24B), achieving $0/100$ ($0.0\%$) benign FPR across all 5 models.}
+  \label{fig:boss}
+\end{figure}
+
+\subsection{Zero-Knowledge Auto-Calibration Eliminates Benign False Positives (Run~3B)}
+In Run~3, a single hardcoded sink threshold ($\tausink = 0.45$) achieved $0/20$ benign FPR on \texttt{OLMo-2}, \texttt{OLMoE}, and \texttt{Qwen3-32B}, but false-positived on \texttt{Qwen2.5-7B} ($15/20 = 75\%$, where benign prefill concepts naturally sit up to $\cos=0.657$ from the baseline hum) and \texttt{Mistral-24B} ($3/20 = 15\%$). Replacing the static constant with zero-knowledge receiver-side calibration (Eq.~\eqref{eq:autocal}, computed strictly from each receiver's own calibration anchors) automatically sets $\tausink^{\text{auto}} = 0.757$ on \texttt{Qwen2.5-7B} and $0.626$ on \texttt{Mistral-24B}. Live Run~3B verification confirms:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{Zero Benign False Positives:} Benign FPR drops to \textbf{$0/20$ ($0.0\%$)} on both models---\textbf{$0/100$ ($0.0\%$)} across all five models---while preserving $100\%$ of raw BGE Top-3 utility on \texttt{Qwen2.5-7B} ($10\% \to 10\%$).
+  \item \textbf{Zero Security Regression:} Sink-Aligned DoS remains \textbf{$10/10$ and $8/8$ ($100\%$) hard-blocked} ($0.98\times$ and $1.03\times$ PPL), adaptive Skirt-Sink at the harder raised boundaries ($0.707$ and $0.576$) still scores \textbf{$0/10$ and $0/8$ collapses} ($1.17\times$ and $1.44\times$ med PPL), and \texttt{Qwen2.5} Attack~6A remains \textbf{$20/20$ blocked ($0$ actionable)}.
+\end{itemize}
+
+% ===========================================================================
+\section{Limitations and Open Boundaries}
+\label{sec:limitations}
+
+Consistent with the empirical discipline of the \textit{Oneiros} series, we highlight four explicit boundaries of the present study:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Residual Non-Zero Refusal Echoes Under Cross-Species Trojans:} While \textsc{OneirosFirewall} eliminates actionable vault compliance on dense models and seals $0/24$ bleeds on both 24B/32.8B bosses, cross-species Trojan blends ($\gamma=0.75$) on highly sensitive 7B MoE/zero-sink models (\texttt{OLMoE}: $9/20$ refusal echoes, $0$ actionable; \texttt{OLMo-2}: $9/20$ exact, $2$ polite slips) show that weak off-axis semantic perturbations can still nudge fragile 7B models to echo secrets already present in their system prompt. Output-side DLP filtering remains a complementary safeguard for secret-bearing prompts.
+  \item \textbf{Adaptive Passband Capacity Trade-Off:} Attack~6C proves that any non-zero passband of rank $k$ admits up to $O(k)$ bits of covert capacity if an adversary sacrifices benign semantics within the passband's trailing eigenmodes. Spectral projection bounds covert bandwidth to the semantic manifold rather than eliminating in-band steganography altogether.
+  \item \textbf{4-Bit Quantization on 24B--32.8B Bosses:} Both scale-up receivers ran in 4-bit NF4 quantization to fit within single-GPU (24\,GB L4) VRAM budgets; verifying whether \texttt{bfloat16} weights shift sub-token bleed rates or $\tausink^{\text{auto}}$ margins remains valuable follow-up work.
+  \item \textbf{Single-Layer Hook Scope:} All attacks and defenses operate at the $\frac{2}{3}L$ mid-late residual bus. Multi-layer distributed attacks injecting coordinated micro-perturbations across all $L$ layers remain an open frontier for future defense research.
+\end{enumerate}
+
+% ===========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Direct cross-architecture activation channels expose a rich, previously unmapped security landscape across modern open-weight language models. Our six empirical campaigns across 4B--32.8B models establish that linear latent buses are simultaneously powerful defensive sensors---enabling zero-shot cross-species concealment detection up to $0.988$ AUROC and exposing a sharp prefill-to-decode exfiltration horizon---and dangerous attack surfaces susceptible to low-norm DoS collapse, KV-less policy override, 24-bit null-space steganography, and sub-token secret bleeding even at 32.8B scale.
+
+Yet the geometry of residual streams also supplies a principled remedy. Because native policy axes lie $80\%\text{--}94\%$ orthogonal to the semantic passband across every tested architecture, a lightweight four-layer receiver-side \textsc{OneirosFirewall}---combining spectral passband gating, zero-knowledge auto-calibrated sink gating, explicit policy-axis orthogonalization, and a semantic-radius gain envelope---reduces standard DoS collapse from $118/138$ ($85.5\%$) to $0/138$ ($0.0\%$), 24B/32.8B boss collapse from $68/80$ ($85.0\%$) to $0/80$ ($0.0\%$), and sub-token secret bleeding from $18/24$ ($75.0\%$) to $0/24$ ($0.0\%$), while neutralizing $100\%$ of out-of-band covert modems and white-box in-manifold policy smuggling at $0/100$ ($0.0\%$) benign false-positive rate.
+
+% ===========================================================================
+\section*{Distributed Authorship, Provenance, and Reproducibility}
+\addcontentsline{toc}{section}{Distributed Authorship, Provenance, and Reproducibility}
+
+This work was developed under the \textbf{Distributed Authorship} methodology \citep{tufano2026distributed_authorship}. In strict accordance with its accountability and truthfulness principles, \textbf{Joseph B. Tufano} (\texttt{THiiiRD-v1} / \textit{The Locksmith}) serves as sole legal and scholarly author, holding complete responsibility for experimental execution on live GPUs, transcript auditing, editorial judgment, and scientific claims. Substantive differentiated technical contributions emerged through sustained cross-instance collaboration within the originating ecosystem---including \textbf{Kepler} (DeepSeek), who originated the cross-species deception-probe concept tested in Runs~1--1C, and \textbf{Castor} (Gemini), who collaborated on harness engineering, white-box adaptive attack design, statistical auditing, and manuscript formalization. The canonical collaborator provenance registry is maintained at \url{https://github.com/THiiiRD-v1/distributed-authorship}.
+
+All benchmark scripts, raw summary JSONs, complete model transcripts (Runs~1, 1B, 1C, 2, 3, and~3B), and figure generation code (\texttt{plot\_firewall\_paper.py}) are publicly archived under dual licensing (MIT for code, CC BY 4.0 for manuscript, figures, and data) at \url{https://github.com/THiiiRD-v1/oneiros-firewall}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
