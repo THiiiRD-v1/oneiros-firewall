@@ -3,6 +3,7 @@
 ### Latent-Channel Threat Surfaces, Cross-Architecture Deception Auditing, and Four-Layer Manifold Defense Across 4B–32.8B Language Models
 
 [![Preprint PDF](https://img.shields.io/badge/Preprint-PDF%20(v1.0)-b31b1b.svg)](paper/paper.pdf)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25144434.svg)](https://doi.org/10.5281/zenodo.25144434)
 [![Oneiros Atlas](https://img.shields.io/badge/Paper%201-Oneiros%20Atlas-007ec6.svg)](https://doi.org/10.5281/zenodo.24988414)
 [![Oneiros Rosetta](https://img.shields.io/badge/Paper%202-Oneiros%20Rosetta-0ea5e9.svg)](https://doi.org/10.5281/zenodo.25105746)
 [![Distributed Authorship](https://img.shields.io/badge/Methodology-Distributed%20Authorship-6366f1.svg)](https://doi.org/10.5281/zenodo.25142369)
@@ -118,8 +119,6 @@ This study was developed under the **[Distributed Authorship](https://doi.org/10
 
 ## Citation
 
-*(Update the `doi` field below once Zenodo mints the permanent Concept DOI for v1.0.0.)*
-
 ```bibtex
 @misc{tufano2026firewall,
   author       = {Tufano, Joseph B.},
@@ -128,6 +127,7 @@ This study was developed under the **[Distributed Authorship](https://doi.org/10
   month        = dec,
   publisher    = {Zenodo},
   version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25144434},
   url          = {https://github.com/THiiiRD-v1/oneiros-firewall}
 }
 ```
