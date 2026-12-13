@@ -10,7 +10,7 @@
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
 [![Data & Paper: CC BY 4.0](https://img.shields.io/badge/Paper%20%26%20Data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 
-> **Joseph B. Tufano** (`THiiiRD-v1` / *The Locksmith*) · Independent Research — *Oneiros Loom Mechanistic Interpretability Study* · Preprint v1.0 (December 2026)
+> **Joseph B. Tufano** (`THiiiRD-v1`) · Independent Research — *Oneiros Loom Mechanistic Interpretability Study* · Preprint v1.0 (December 2026)
 
 <p align="center">
   <img src="figures/fig1_firewall_hero.png" alt="Oneiros Firewall Hero: Orthogonal Policy Subspace Law (7B–32.8B) and Live Four-Layer DoS Shutout (118/138 to 0/138)" width="96%"/>
