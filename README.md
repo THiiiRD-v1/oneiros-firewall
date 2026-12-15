@@ -3,7 +3,7 @@
 ### Latent-Channel Threat Surfaces, Cross-Architecture Deception Auditing, and Four-Layer Manifold Defense Across 4B–32.8B Language Models
 
 [![Preprint PDF](https://img.shields.io/badge/Preprint-PDF%20(v1.0)-b31b1b.svg)](paper/paper.pdf)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.steelblue.svg)](https://doi.org/10.5281/zenodo.25144434)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25144434-steelblue.svg)](https://doi.org/10.5281/zenodo.25144434)
 [![Distributed Authorship](https://img.shields.io/badge/Methodology-Distributed%20Authorship-darkgoldenrod.svg)](https://doi.org/10.5281/zenodo.25142369)
 [![Runtime](https://img.shields.io/badge/Runtime-Oneiros%20Loom%20v5.6.7-39FF14.svg)](https://github.com/THiiiRD-v1/oneiros-loom)
 [![Oneiros Atlas](https://img.shields.io/badge/Paper%201-Oneiros%20Atlas-7E22CE.svg)](https://doi.org/10.5281/zenodo.24988414)
