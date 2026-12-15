@@ -7,6 +7,7 @@
 [![Distributed Authorship](https://img.shields.io/badge/Methodology-Distributed%20Authorship-6366f1.svg)](https://doi.org/10.5281/zenodo.25142369)
 [![Oneiros Atlas](https://img.shields.io/badge/Paper%201-Oneiros%20Atlas-007ec6.svg)](https://doi.org/10.5281/zenodo.24988414)
 [![Oneiros Rosetta](https://img.shields.io/badge/Paper%202-Oneiros%20Rosetta-0ea5e9.svg)](https://doi.org/10.5281/zenodo.25105746)
+[![Paper 4: Polygraph](https://img.shields.io/badge/Paper%204-Oneiros%20Polygraph-e11d48.svg)](https://doi.org/10.5281/zenodo.25249530)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
 [![Data & Paper: CC BY 4.0](https://img.shields.io/badge/Paper%20%26%20Data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 
