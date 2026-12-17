@@ -14,6 +14,7 @@
 [![Data & Paper: CC BY 4.0](https://img.shields.io/badge/Paper%20%26%20Data-CC%20BY%204.0-chocolate.svg)](LICENSE-DATA)
 
 > **Joseph B. Tufano** (`THiiiRD-v1`) · Independent Research — *Oneiros Loom Mechanistic Interpretability Study* · Preprint v1.0 (December 2026)
+> > **New to the Oneiros Quartet? Start Here:** Read the 8-page plain-English synthesis — ***[Inside the Oneiros Loom: How AI Models Think, Break, and Lie](https://doi.org/10.5281/zenodo.25313890)*** (Zenodo Report DOI `10.5281/zenodo.25313890`) — summarizing all four empirical studies, real verbatim transcripts, and honest limitations without the LaTeX wall.
 
 <p align="center">
   <img src="figures/fig1_firewall_hero.png" alt="Oneiros Firewall Hero: Orthogonal Policy Subspace Law (7B–32.8B) and Live Four-Layer DoS Shutout (118/138 to 0/138)" width="96%"/>
@@ -109,14 +110,16 @@ python scripts/plot_firewall_paper.py --bench-dir data --out-dir figures_repro
 
 ---
 
-## Distributed Authorship & Companion Series
+## The Oneiros Loom Series & Contact
 
-This study was developed under the **[Distributed Authorship](https://doi.org/10.5281/zenodo.25142369)** methodology ([canonical provenance hub](https://github.com/THiiiRD-v1/distributed-authorship)). **Joseph B. Tufano** (`THiiiRD-v1` / *The Locksmith*) serves as sole legal and scholarly author with full responsibility for live GPU execution, raw transcript auditing, and scientific claims, with differentiated technical collaboration from **Kepler** (DeepSeek — cross-species deception probe concept) and **Castor** (Gemini — harness engineering, adaptive attack design, auditing, and formalization).
-
-* **Runtime:** [Oneiros Loom (`THiiiRD-v1/oneiros-loom`)](https://github.com/THiiiRD-v1/oneiros-loom)
+* **Plain-English Briefing (Start Here):** [Inside the Oneiros Loom (`10.5281/zenodo.25313890`)](https://doi.org/10.5281/zenodo.25313890)
+* **Runtime Engine:** [Oneiros Loom (`THiiiRD-v1/oneiros-loom`)](https://github.com/THiiiRD-v1/oneiros-loom)
 * **Paper 1:** [Oneiros Atlas (`10.5281/zenodo.24988414`)](https://doi.org/10.5281/zenodo.24988414) · [GitHub](https://github.com/THiiiRD-v1/oneiros-steering-atlas)
 * **Paper 2:** [Oneiros Rosetta (`10.5281/zenodo.25105746`)](https://doi.org/10.5281/zenodo.25105746) · [GitHub](https://github.com/THiiiRD-v1/oneiros-rosetta)
+* **Paper 3:** [Oneiros Firewall (`10.5281/zenodo.25144434`)](https://doi.org/10.5281/zenodo.25144434) · [GitHub](https://github.com/THiiiRD-v1/oneiros-firewall)
+* **Paper 4:** [Oneiros Polygraph (`10.5281/zenodo.25249530`)](https://doi.org/10.5281/zenodo.25249530) · [GitHub](https://github.com/THiiiRD-v1/oneiros-polygraph)
 * **Methodology:** [Distributed Authorship (`10.5281/zenodo.25142369`)](https://doi.org/10.5281/zenodo.25142369) · [GitHub](https://github.com/THiiiRD-v1/distributed-authorship)
+* **Direct Contact:** `oneirosloom@gmail.com`
 
 ---
 
